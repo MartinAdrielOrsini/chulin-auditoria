@@ -88,33 +88,76 @@ const TIPO_MARCARIO = [
 /* ---------- Usos clave: fotos de implantación ----------
    Archivos esperados en assets/usos/.                        */
 const USOS = [
-  { f:"01", t:"Avatar de Instagram",      d:"Círculo mínimo, el soporte más frecuente" },
-  { f:"02", t:"Placa de feed",            d:"Marca sobre foto de producto" },
-  { f:"03", t:"Sticker de cierre",        d:"Monocromo sobre caja kraft" },
-  { f:"04", t:"Caja de torta",            d:"Faja o sticker, no caja impresa" },
-  { f:"05", t:"Box de productos",         d:"Interior y tarjeta de agradecimiento" },
-  { f:"06", t:"Bandeja de mesa dulce",    d:"Superficie amplia, exposición pública" },
-  { f:"07", t:"Tarjeta y papelería",      d:"Una tinta, tirada corta" },
-  { f:"08", t:"Etiqueta obligatoria",     d:"Convive con la marca" },
-  { f:"09", t:"Marquesina y vidriera",    d:"Escenario cafetería, a futuro" }
+  { f:"01", t:"Avatar de Instagram",     d:"Cómo resuelve otra marca el círculo mínimo" },
+  { f:"02", t:"Placa de feed",           d:"Firma sobre foto de producto" },
+  { f:"03", t:"Sticker de cierre",       d:"Monocromo sobre caja kraft" },
+  { f:"04", t:"Caja de torta",           d:"Faja o sticker aplicado, no caja impresa" },
+  { f:"05", t:"Box de productos",        d:"Interior, tarjeta y disposición" },
+  { f:"06", t:"Bandeja de mesa dulce",   d:"Marca vista en un evento real" },
+  { f:"07", t:"Tarjeta y papelería",     d:"Una tinta, tirada corta" },
+  { f:"08", t:"Etiqueta obligatoria",    d:"Datos legales conviviendo con la marca" },
+  { f:"09", t:"Marquesina y vidriera",   d:"Frente de local de una pastelería" }
 ];
 
-/* ---------- Parámetros de rendimiento ---------- */
+/* ---------- Parámetros de rendimiento ----------
+   `q` = qué es el parámetro, según Chaves y Belluccia.
+   `p` = por qué ese grado en este caso concreto.          */
 const PARAMS = [
-  { n:"Calidad gráfica genérica", v:5, d:"Único parámetro sin ajuste al caso" },
-  { n:"Ajuste tipológico",        v:5, d:"Logotipo retocado + monograma de reducción" },
-  { n:"Corrección estilística",   v:5, d:"Parámetro dominante: el nombre es opaco", key:true },
-  { n:"Compatibilidad semántica", v:3, d:"Nombre arbitrario: basta con no contradecir" },
-  { n:"Suficiencia",              v:4, d:"Riesgo de sobreequipar un micro" },
-  { n:"Versatilidad",             v:4, d:"De la caja infantil a la marquesina" },
-  { n:"Vigencia",                 v:5, d:"Hay un cambio de carrera apostado" },
-  { n:"Reproducibilidad",         v:5, d:"Una tinta, kraft, sello, sticker", key:true },
-  { n:"Legibilidad",              v:5, d:"Por reducción extrema, no por distancia" },
-  { n:"Inteligibilidad",          v:4, d:"Que la “Ch” se lea como “Ch”" },
-  { n:"Pregnancia",               v:5, d:"Reemplaza a la inversión publicitaria", key:true },
-  { n:"Vocatividad",              v:3, d:"Voz baja: no hay góndola ni vía pública" },
-  { n:"Singularidad",             v:5, d:"Sector saturado; el nombre ya ayuda" },
-  { n:"Declinabilidad",           v:5, d:"Descriptor variable y paso a cafetería" }
+  { n:"Calidad gráfica genérica", v:5,
+    q:"Que el signo alcance las formas óptimas del lenguaje gráfico que adopta, y no sus versiones degradadas.",
+    p:"Único parámetro sin ajuste al caso: siempre se exige el máximo. Y si el argumento de venta es la estética del producto, una marca pobre desmiente la promesa antes de que el cliente pruebe nada." },
+
+  { n:"Ajuste tipológico", v:5,
+    q:"Que el tipo de signo elegido —logotipo, símbolo, monograma— sea el que el caso necesita. El tipo es, per se, identificante.",
+    p:"El avatar circular y el sticker de cierre no admiten seis letras. Errar el tipo deja los dos soportes más frecuentes sin resolver." },
+
+  { n:"Corrección estilística", v:5, key:true,
+    q:"Que el estilo inscriba a la entidad en su paradigma institucional y exprese su talante. La retórica es la voz del género.",
+    p:"Parámetro dominante del caso: con un nombre opaco el estilo carga con toda la inscripción en el rubro, y además tiene que esquivar las tres contraindicaciones declaradas." },
+
+  { n:"Compatibilidad semántica", v:3,
+    q:"Que el signo no haga referencias explícitas a significados contradictorios con la identidad. Es la única condición semántica universal.",
+    p:"El nombre es arbitrario, así que no hace falta que el signo aluda a nada: basta con que nada contradiga. Único cuidado: hay producto salado en la oferta." },
+
+  { n:"Suficiencia", v:4,
+    q:"Que los signos sean los necesarios y nada más que los necesarios. Denuncia el error por defecto y también el exceso.",
+    p:"Hay que cubrir firma completa y firma mínima, pero el riesgo real del micro es sobreequiparse: símbolo, mascota, guarda y patrón producen ruido, no identidad." },
+
+  { n:"Versatilidad", v:4,
+    q:"Que el signo se adapte con naturalidad a todos los niveles de discurso de la entidad, sin versiones forzadas.",
+    p:"Debe sostener desde una caja de cumpleaños infantil hasta una mesa dulce de casamiento. Alto, pero no extremo: el discurso de Chulín es bastante uniforme." },
+
+  { n:"Vigencia", v:5,
+    q:"Que el lenguaje con que está construido el signo siga vigente durante toda la vida útil de la organización.",
+    p:"Hay un cambio de carrera apostado acá. Y el código pastel-manuscrita está en tendencia, que es justamente lo que lo vuelve perecedero." },
+
+  { n:"Reproducibilidad", v:5, key:true,
+    q:"Que el signo resista todos los soportes materiales que el caso exige, sin aplicaciones imperfectas.",
+    p:"El condicionante duro. Con presupuesto acotado la primera tanda es sello, sticker y faja: tiene que rendir a una tinta sobre papel madera antes que a todo color." },
+
+  { n:"Legibilidad", v:5,
+    q:"Que los rasgos esenciales del signo se reconozcan en las condiciones reales de lectura: tamaño, distancia, luz, movimiento.",
+    p:"Alta no por lectura distante —no hay vía pública— sino por reducción extrema: el avatar y el sticker son la condición de lectura cotidiana." },
+
+  { n:"Inteligibilidad", v:4,
+    q:"Que el sentido del signo se decodifique sin duda ni confusión. Es enemiga del “¿qué me estarán queriendo decir?”.",
+    p:"Si el monograma sale por la “Ch”, que se lea como “Ch” y no como una forma ambigua. Si sale por la tilde, que no parezca un error de impresión." },
+
+  { n:"Pregnancia", v:5, key:true,
+    q:"La capacidad de una forma de grabarse en la memoria. Depende de la cohesión interna y de la evidencia de su lógica compositiva.",
+    p:"Sin presupuesto de pauta, la implantación depende del boca en boca y de la repetición sobre el packaging. La pregnancia hace el trabajo que no hará la inversión publicitaria." },
+
+  { n:"Vocatividad", v:3,
+    q:"La capacidad del signo para atraer la mirada. No confundir con pregnancia: un signo puede ser muy recordable y nada llamativo.",
+    p:"No hay góndola ni vía pública, y la identidad pide voz baja. Donde sí debe hacerse ver —la mesa dulce— se resuelve por tamaño y repetición en el soporte, no por estridencia." },
+
+  { n:"Singularidad", v:5,
+    q:"El grado en que el signo distingue a su dueño de los demás. Tiene límite inferior y también superior: singularizar de más desidentifica.",
+    p:"Sector saturado y en tendencia, con homólogas directas identificadas. Matiz: el nombre ya aporta singularidad denominativa, así que el signo no necesita gritar para ser distinto." },
+
+  { n:"Declinabilidad", v:5,
+    q:"Que el signo aporte elementos para codificar otros mensajes y crear sistema. Carece de límite superior.",
+    p:"Descriptor variable, cajas y bandejas de distintos formatos, boxes de composición variable y paso futuro a cafetería: todo pide que el signo dé de sí sin romperse." }
 ];
 
 const SOPORTES = [
@@ -338,22 +381,25 @@ function pintarSoportes(){
 }
 
 function pintarParams(){
-  const cont = document.getElementById("params");
-  if(!cont) return;
-  cont.innerHTML = PARAMS.map((p,i) => {
-    const dots = [1,2,3,4,5].map(n =>
-      '<i class="'+(n<=p.v?"on":"")+'" style="transition-delay:'+((i%7)*45 + n*55)+'ms"></i>'
-    ).join("");
-    const etiqueta = p.v===5 ? "Alto" : p.v===4 ? "Medio-alto" : "Medio";
-    return '<div class="param'+(p.key?" key":"")+'">' +
-      '<span class="idx">'+String(i+1).padStart(2,"0")+'</span>' +
-      '<span class="nm">'+p.n+'<em>'+p.d+'</em></span>' +
-      '<span class="pv">' +
-        '<span class="pvl">'+etiqueta+'</span>' +
-        '<span class="dots">'+dots+'</span>' +
-      '</span>' +
-    '</div>';
-  }).join("");
+  [["paramsA",0,7],["paramsB",7,14]].forEach(([id, desde, hasta]) => {
+    const cont = document.getElementById(id);
+    if(!cont) return;
+    cont.innerHTML = PARAMS.slice(desde, hasta).map((p, j) => {
+      const i = desde + j;
+      const dots = [1,2,3,4,5].map(n =>
+        '<i class="'+(n<=p.v?"on":"")+'" style="transition-delay:'+(j*70 + n*55)+'ms"></i>'
+      ).join("");
+      const etiqueta = p.v===5 ? "Alto" : p.v===4 ? "Medio-alto" : "Medio";
+      return '<div class="param'+(p.key?" key":"")+'">' +
+        '<span class="idx">'+String(i+1).padStart(2,"0")+'</span>' +
+        '<span class="pnm">'+p.n+
+          '<span class="pv"><span class="pvl">'+etiqueta+'</span><span class="dots">'+dots+'</span></span>' +
+        '</span>' +
+        '<span class="pq"><em>Qué es</em>'+p.q+'</span>' +
+        '<span class="pp"><em>Por qué acá</em>'+p.p+'</span>' +
+      '</div>';
+    }).join("");
+  });
 }
 
 /* =========================================================
@@ -379,8 +425,7 @@ function animarNumero(el){
 function activar(slide){
   slide.classList.add("in");
   slide.querySelectorAll("[data-count]").forEach(animarNumero);
-  const params = slide.querySelector("#params");
-  if(params) setTimeout(() => params.classList.add("lit"), 260);
+  slide.querySelectorAll(".params").forEach(p => setTimeout(() => p.classList.add("lit"), 260));
   if(slide.querySelector("#barsQ")) pintarGrafico();
 }
 
