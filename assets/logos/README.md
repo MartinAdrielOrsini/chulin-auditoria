@@ -65,4 +65,15 @@ Fijan la vara gráfica del rubro. No compiten por el mismo público.
 | `lune.svg` | Lune Croissanterie | @lunecroissant |
 | `ottolenghi.svg` | Ottolenghi | @ottolenghi |
 
-Total: 30 marcas.
+## Fuera de la clasificación · Contraindicaciones (4)
+
+No se puntúan ni cuentan para el contador. Son las cadenas que la clienta nombró como lo que no quiere ser.
+
+| Archivo | Marca | Instagram |
+|---|---|---|
+| `medialunas-del-abuelo.svg` | Medialunas del Abuelo | @lasmedialunasdelabuelo |
+| `dulce-hora.svg` | Dulce Hora | @dulcehoraoficial |
+| `costumbres-argentinas.svg` | Costumbres Argentinas | @costumbresargent |
+| `bonafide.svg` | Bonafide | @bonafidearg |
+
+Total: 30 marcas clasificables + 4 contraindicaciones.

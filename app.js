@@ -54,7 +54,21 @@ const MARCAS = [
   { s:"ottolenghi",       n:"Ottolenghi",            o:"UK", g:"internacional" }
 ];
 
-const PORSLUG = Object.fromEntries(MARCAS.map(m => [m.s, m]));
+/* Fuera de los tres grupos y fuera de la clasificación: las cadenas que
+   la clienta nombró como contraindicación. No se puntúan ni se cuentan;
+   están para marcar el borde del territorio. */
+const CONTRA = [
+  { s:"medialunas-del-abuelo", n:"Medialunas del Abuelo", o:"AR", flag:"contra",
+    por:"Franquicia · precio y volumen" },
+  { s:"dulce-hora",            n:"Dulce Hora",            o:"AR", flag:"contra",
+    por:"Panadería de paso, no pastelería" },
+  { s:"costumbres-argentinas", n:"Costumbres Argentinas", o:"AR", flag:"contra",
+    por:"Nostalgia genérica, marca de cadena" },
+  { s:"bonafide",              n:"Bonafide",              o:"AR", flag:"contra",
+    por:"Café masivo, dulce como accesorio" }
+];
+
+const PORSLUG = Object.fromEntries(MARCAS.concat(CONTRA).map(m => [m.s, m]));
 
 /* ---------- Ejemplos por lámina ----------
    Clasificación PRELIMINAR del estudio. Al cargar los logos
@@ -349,6 +363,18 @@ function pintarSeccion(id, datos, extra){
   }).join("");
 }
 
+/* Las contraindicaciones no se clasifican: se muestran y se leen. */
+function pintarContra(){
+  const cont = document.getElementById("contraRow");
+  if(!cont) return;
+  cont.innerHTML = CONTRA.map(m =>
+    '<div class="contra-card">' +
+      logoHTML(m.s) +
+      '<span class="cn">'+m.n+'<span class="cp">'+m.por+'</span></span>' +
+    '</div>'
+  ).join("");
+}
+
 function pintarUsos(){
   const cont = document.getElementById("usosGrid");
   if(!cont) return;
@@ -472,6 +498,7 @@ function init(){
      "Incorpora “café” cuando abra el local."]
   ]);
   pintarUsos();
+  pintarContra();
   pintarSoportes();
   pintarParams();
   pintarGrafico();
