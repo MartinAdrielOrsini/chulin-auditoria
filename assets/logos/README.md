@@ -12,46 +12,57 @@ Mientras falte un archivo, la tarjeta muestra el monograma de iniciales y el con
 - Si es PNG, **fondo transparente** y al menos 600 px de ancho.
 - Recortá el espacio en blanco sobrante alrededor del logo, así todos se ven del mismo tamaño óptico.
 - Los logos se muestran sobre panel crema, no sobre el fondo oscuro: si tenés la versión positiva, usá esa.
+- El avatar de Instagram sirve para identificar la cuenta, no para bajar el archivo: va recortado en círculo y comprimido. Buscá el SVG en el sitio de la marca.
 
-## Archivos esperados
+## Grupo 1 · Pastelerías de barrio (15)
 
-| Archivo | Marca |
-|---|---|
-| `betular.svg` | Betular Pâtisserie |
-| `arpegio.svg` | Arpegio Pastelería |
-| `tini-migliore.svg` | Tini Migliore |
-| `chalu.svg` | Chalu Pastelería y Café |
-| `despierta-carola.svg` | Despierta Carola |
-| `cocu.svg` | Cocu Boulangerie |
-| `ninina.svg` | Ninina |
-| `atelier-fuerza.svg` | Atelier Fuerza |
-| `salvaje.svg` | Salvaje Bakery |
-| `le-ble.svg` | Le Blé |
-| `nucha.svg` | Nucha |
-| `pani.svg` | Pani |
-| `maru-botana.svg` | Maru Botana |
-| `mamuschka.svg` | Mamuschka |
-| `rapa-nui.svg` | Rapa Nui |
-| `havanna.svg` | Havanna |
-| `las-violetas.svg` | Las Violetas |
-| `compania-chocolates.svg` | Compañía de Chocolates |
-| `medialunas-del-abuelo.svg` | Medialunas del Abuelo |
-| `dulce-hora.svg` | Dulce Hora |
-| `costumbres-argentinas.svg` | Costumbres Argentinas |
-| `bonafide.svg` | Bonafide |
-| `laduree.svg` | Ladurée |
-| `pierre-herme.svg` | Pierre Hermé |
-| `cedric-grolet.svg` | Cédric Grolet |
-| `angelina.svg` | Angelina |
-| `fauchon.svg` | Fauchon |
-| `dominique-ansel.svg` | Dominique Ansel Bakery |
-| `milk-bar.svg` | Milk Bar |
-| `magnolia.svg` | Magnolia Bakery |
-| `tartine.svg` | Tartine Bakery |
-| `levain.svg` | Levain Bakery |
-| `lune.svg` | Lune Croissanterie |
-| `gails.svg` | Gail's Bakery |
-| `ottolenghi.svg` | Ottolenghi |
-| `princi.svg` | Princi |
+Uno o dos locales. Es la competencia real de Chulín.
 
-Total: 36 marcas.
+| Archivo | Marca | Instagram |
+|---|---|---|
+| `betular.svg` | Betular Pâtisserie | a confirmar |
+| `despierta-carola.svg` | Despiértate Carola | a confirmar |
+| `chalu.svg` | Chalu Pastelería | @chalu.pasteleria |
+| `arpegio.svg` | Arpegio Pastelería | @arpegio.ar |
+| `tallarica.svg` | Tallarica | @tallarica.ba |
+| `demente.svg` | Demente Bakers' House | @demente.dmnt |
+| `mada.svg` | Mada Patisserie | @madapatisserie |
+| `andys-bakeshop.svg` | Andy's Bake Shop | @andysbakeshop |
+| `ophelia-cakes.svg` | Ophelia Cakes | @ophelia.cakes |
+| `merienda.svg` | Merienda | @merienda.ar |
+| `nemoral.svg` | Nemoral | @nemoral_cafe |
+| `mutzi.svg` | Mutzi | @mutzi.pasteleria |
+| `brooklyn-bakery.svg` | Brooklyn Bakery | @brooklynbakery011 |
+| `atelier-fuerza.svg` | Atelier Fuerza | @afchacarita |
+| `maru-botana.svg` | Maru Botana | @marubotanadulceysalado |
+
+## Grupo 2 · Nacionales de escala (5)
+
+Marcas instaladas en todo el país. Horizonte de crecimiento, no competencia.
+
+| Archivo | Marca | Instagram |
+|---|---|---|
+| `mamuschka.svg` | Mamuschka | @mamuschkachocolate |
+| `havanna.svg` | Havanna | a confirmar |
+| `rapa-nui.svg` | Rapa Nui | @chocolates_rapanui |
+| `nucha.svg` | Nucha | @nucha.ar |
+| `ninina.svg` | Ninina | @ninina.arg |
+
+## Grupo 3 · Internacionales (10)
+
+Fijan la vara gráfica del rubro. No compiten por el mismo público.
+
+| Archivo | Marca | Instagram |
+|---|---|---|
+| `laduree.svg` | Ladurée | @maisonladuree |
+| `pierre-herme.svg` | Pierre Hermé | @pierrehermeofficial |
+| `cedric-grolet.svg` | Cédric Grolet | @cedricgrolet |
+| `angelina.svg` | Angelina | @angelina_paris |
+| `dominique-ansel.svg` | Dominique Ansel | @dominiqueansel |
+| `magnolia.svg` | Magnolia Bakery | @magnoliabakery |
+| `tartine.svg` | Tartine Bakery | @tartinebakery |
+| `levain.svg` | Levain Bakery | @levainbakery |
+| `lune.svg` | Lune Croissanterie | @lunecroissant |
+| `ottolenghi.svg` | Ottolenghi | @ottolenghi |
+
+Total: 30 marcas.

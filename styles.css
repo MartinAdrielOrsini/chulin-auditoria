@@ -266,6 +266,20 @@ h4{
 .brand .or{display:block;font-size:9.5px;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
 .brand[data-flag="contra"] .mono{background:var(--alert);color:var(--crema)}
 
+/* Etiqueta de grupo: barrio / nacional / internacional */
+.brand .gr{
+  flex:none;align-self:center;max-width:88px;
+  font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  line-height:1.15;text-align:right;color:var(--ink-faint);
+}
+.brand[data-grupo="barrio"]{border-left:2px solid var(--arcilla-hi)}
+.brand[data-grupo="nacional"]{border-left:2px solid var(--arcilla-mid)}
+.brand[data-grupo="internacional"]{border-left:2px solid var(--arcilla-lo)}
+.brand[data-grupo="barrio"] .gr{color:var(--arcilla-hi)}
+.brand[data-grupo="nacional"] .gr{color:var(--arcilla-mid)}
+.brand[data-grupo="internacional"] .gr{color:var(--arcilla-lo)}
+@media (max-width:860px){ .brand .gr{display:none} }
+
 /* ---------- Charts ---------- */
 .chart{border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,2vw,24px);background:var(--espresso-2)}
 .bars{display:flex;flex-direction:column;gap:11px;margin-top:4px}

@@ -6,48 +6,52 @@
    `s` es el slug: el archivo esperado es assets/logos/<s>.svg
    (y si no, .png). Mientras falte, la tarjeta muestra el
    monograma de iniciales.                                   */
+/* Tres grupos de comparación, con distinto valor argumental:
+   `barrio`        = la competencia real de Chulín (1 o 2 locales).
+   `nacional`      = escala mayor: hacia dónde podría crecer la marca.
+   `internacional` = la vara gráfica del rubro, sin competir por público. */
+const GRUPOS = {
+  barrio:        { k:"Barrio",   t:"Pastelerías de barrio", d:"Uno o dos locales · competencia directa" },
+  nacional:      { k:"Nacional", t:"Nacionales de escala",  d:"Marcas instaladas · horizonte de crecimiento" },
+  internacional: { k:"Interna­cional", t:"Internacionales",  d:"Referencia de calidad gráfica del rubro" }
+};
+
 const MARCAS = [
-  // Nacionales · pastelería y panadería de autor
-  { s:"betular",              n:"Betular Pâtisserie",      o:"AR" },
-  { s:"arpegio",              n:"Arpegio Pastelería",      o:"AR", nota:"homóloga" },
-  { s:"tini-migliore",        n:"Tini Migliore",           o:"AR", nota:"homóloga" },
-  { s:"chalu",                n:"Chalu Pastelería y Café", o:"AR" },
-  { s:"despierta-carola",     n:"Despierta Carola",        o:"AR" },
-  { s:"cocu",                 n:"Cocu Boulangerie",        o:"AR" },
-  { s:"ninina",               n:"Ninina",                  o:"AR" },
-  { s:"atelier-fuerza",       n:"Atelier Fuerza",          o:"AR" },
-  { s:"salvaje",              n:"Salvaje Bakery",          o:"AR" },
-  { s:"le-ble",               n:"Le Blé",                  o:"AR" },
-  { s:"nucha",                n:"Nucha",                   o:"AR" },
-  { s:"pani",                 n:"Pani",                    o:"AR" },
-  { s:"maru-botana",          n:"Maru Botana",             o:"AR" },
-  { s:"mamuschka",            n:"Mamuschka",               o:"AR" },
-  { s:"rapa-nui",             n:"Rapa Nui",                o:"AR" },
-  { s:"havanna",              n:"Havanna",                 o:"AR" },
-  { s:"las-violetas",         n:"Las Violetas",            o:"AR" },
-  { s:"compania-chocolates",  n:"Compañía de Chocolates",  o:"AR" },
+  // 15 · Pastelerías de barrio · uno o dos locales
+  { s:"betular",          n:"Betular Pâtisserie",    o:"AR", g:"barrio" },
+  { s:"despierta-carola", n:"Despiértate Carola",    o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"chalu",            n:"Chalu Pastelería",      o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"arpegio",          n:"Arpegio Pastelería",    o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"tallarica",        n:"Tallarica",             o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"demente",          n:"Demente Bakers' House", o:"AR", g:"barrio" },
+  { s:"mada",             n:"Mada Patisserie",       o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"andys-bakeshop",   n:"Andy's Bake Shop",      o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"ophelia-cakes",    n:"Ophelia Cakes",         o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"merienda",         n:"Merienda",              o:"AR", g:"barrio" },
+  { s:"nemoral",          n:"Nemoral",               o:"AR", g:"barrio" },
+  { s:"mutzi",            n:"Mutzi",                 o:"AR", g:"barrio", nota:"homóloga" },
+  { s:"brooklyn-bakery",  n:"Brooklyn Bakery",       o:"AR", g:"barrio" },
+  { s:"atelier-fuerza",   n:"Atelier Fuerza",        o:"AR", g:"barrio" },
+  { s:"maru-botana",      n:"Maru Botana",           o:"AR", g:"barrio" },
 
-  // Nacionales · cadenas (contraindicación declarada)
-  { s:"medialunas-del-abuelo",n:"Medialunas del Abuelo",   o:"AR", flag:"contra" },
-  { s:"dulce-hora",           n:"Dulce Hora",              o:"AR", flag:"contra" },
-  { s:"costumbres-argentinas",n:"Costumbres Argentinas",   o:"AR", flag:"contra" },
-  { s:"bonafide",             n:"Bonafide",                o:"AR", flag:"contra" },
+  // 5 · Nacionales de mayor escala
+  { s:"mamuschka",        n:"Mamuschka",             o:"AR", g:"nacional" },
+  { s:"havanna",          n:"Havanna",               o:"AR", g:"nacional" },
+  { s:"rapa-nui",         n:"Rapa Nui",              o:"AR", g:"nacional" },
+  { s:"nucha",            n:"Nucha",                 o:"AR", g:"nacional" },
+  { s:"ninina",           n:"Ninina",                o:"AR", g:"nacional" },
 
-  // Internacionales
-  { s:"laduree",              n:"Ladurée",                 o:"FR" },
-  { s:"pierre-herme",         n:"Pierre Hermé",            o:"FR" },
-  { s:"cedric-grolet",        n:"Cédric Grolet",           o:"FR" },
-  { s:"angelina",             n:"Angelina",                o:"FR" },
-  { s:"fauchon",              n:"Fauchon",                 o:"FR" },
-  { s:"dominique-ansel",      n:"Dominique Ansel Bakery",  o:"US" },
-  { s:"milk-bar",             n:"Milk Bar",                o:"US" },
-  { s:"magnolia",             n:"Magnolia Bakery",         o:"US" },
-  { s:"tartine",              n:"Tartine Bakery",          o:"US" },
-  { s:"levain",               n:"Levain Bakery",           o:"US" },
-  { s:"lune",                 n:"Lune Croissanterie",      o:"AU" },
-  { s:"gails",                n:"Gail's Bakery",           o:"UK" },
-  { s:"ottolenghi",           n:"Ottolenghi",              o:"UK" },
-  { s:"princi",               n:"Princi",                  o:"IT" }
+  // 10 · Internacionales
+  { s:"laduree",          n:"Ladurée",               o:"FR", g:"internacional" },
+  { s:"pierre-herme",     n:"Pierre Hermé",          o:"FR", g:"internacional" },
+  { s:"cedric-grolet",    n:"Cédric Grolet",         o:"FR", g:"internacional" },
+  { s:"angelina",         n:"Angelina",              o:"FR", g:"internacional" },
+  { s:"dominique-ansel",  n:"Dominique Ansel",       o:"US", g:"internacional" },
+  { s:"magnolia",         n:"Magnolia Bakery",       o:"US", g:"internacional" },
+  { s:"tartine",          n:"Tartine Bakery",        o:"US", g:"internacional" },
+  { s:"levain",           n:"Levain Bakery",         o:"US", g:"internacional" },
+  { s:"lune",             n:"Lune Croissanterie",    o:"AU", g:"internacional" },
+  { s:"ottolenghi",       n:"Ottolenghi",            o:"UK", g:"internacional" }
 ];
 
 const PORSLUG = Object.fromEntries(MARCAS.map(m => [m.s, m]));
@@ -59,18 +63,18 @@ const TIPOLOGIAS = [
   { k:"Logotipo solo",            sub:"Claro, simple, reproducible",
     ej:["laduree","havanna","ottolenghi"] },
   { k:"Logotipo + monograma",     sub:"Firma completa y firma mínima",
-    ej:["levain","princi","gails"], pick:true },
+    ej:["demente","levain","tallarica"], pick:true },
   { k:"Logotipo + símbolo figurativo", sub:"Carácter narrativo",
-    ej:["rapa-nui","mamuschka","medialunas-del-abuelo"], alert:true }
+    ej:["rapa-nui","mamuschka","nucha"], alert:true }
 ];
 
 const CROMATICO = [
   { k:"Pasteles",         sub:"Dulzura, infancia, celebración",
     sw:["#F3C9D4","#F7DCC4","#CFE0D8","#D9D2EA"],
     ej:["maru-botana","magnolia","despierta-carola"] },
-  { k:"Cálidos saturados",sub:"Volumen, promoción, cadena",
+  { k:"Cálidos saturados",sub:"Volumen, promoción, escala",
     sw:["#C8312B","#E8A317","#7A4A1E","#2E6B35"],
-    ej:["medialunas-del-abuelo","dulce-hora","bonafide"], alert:true },
+    ej:["havanna","rapa-nui","mamuschka"], alert:true },
   { k:"Neutros cálidos",  sub:"Materia, oficio, producto fino",
     sw:["#F2EBE1","#D7C3AE","#A5714F","#1C1713"],
     ej:["tartine","ottolenghi","atelier-fuerza"], pick:true }
@@ -80,9 +84,9 @@ const TIPO_MARCARIO = [
   { k:"Logotipo tipográfico retocado", sub:"Singularidad con reproducibilidad total",
     ej:["laduree","ottolenghi","tartine"], pick:true },
   { k:"Monograma de reducción",        sub:"Resuelve el avatar y el sticker",
-    ej:["levain","princi","gails"], pick:true },
+    ej:["demente","levain","cedric-grolet"], pick:true },
   { k:"Descriptor variable",           sub:"Separable, crece con el negocio",
-    ej:["chalu","cocu","atelier-fuerza"] }
+    ej:["chalu","atelier-fuerza","merienda"] }
 ];
 
 /* ---------- Usos clave: fotos de implantación ----------
@@ -257,6 +261,7 @@ function pintarMarcas(){
     el.className = "brand";
     el.type = "button";
     if(m.flag) el.dataset.flag = m.flag;
+    if(m.g) el.dataset.grupo = m.g;
     if(primeraPintada) el.style.animationDelay = Math.min(i*12, 320) + "ms";
     else el.style.animation = "none";
     el.title = "Clic para cambiar de nivel";
@@ -264,7 +269,8 @@ function pintarMarcas(){
       logoHTML(m.s, "mini") +
       '<span class="nm">'+m.n+
         '<span class="or">'+m.o+(m.nota ? " · "+m.nota : "")+(m.flag==="contra" ? " · contraindicación" : "")+'</span>' +
-      '</span>';
+      '</span>' +
+      '<span class="gr">'+(GRUPOS[m.g] ? GRUPOS[m.g].k : "")+'</span>';
 
     el.addEventListener("click", () => {
       const actual = estado[m.s] || "sin";
