@@ -244,7 +244,7 @@ h4{
 }
 .drop{
   padding:10px;display:flex;flex-direction:column;gap:6px;
-  max-height:min(34vh,340px);overflow-y:auto;min-height:90px;
+  max-height:min(42vh,420px);overflow-y:auto;min-height:90px;
 }
 .drop::-webkit-scrollbar{width:5px}
 .drop::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
@@ -280,24 +280,8 @@ h4{
 .brand[data-grupo="internacional"] .gr{color:var(--arcilla-lo)}
 @media (max-width:860px){ .brand .gr{display:none} }
 
-/* ---------- Contraindicaciones: fuera de la clasificación ---------- */
-.contra-strip{
-  margin-top:clamp(12px,1.4vw,18px);padding:clamp(11px,1.2vw,15px) clamp(13px,1.4vw,18px);
-  border:1px dashed var(--alert);border-radius:10px;background:rgba(201,106,90,.05);
-}
-.contra-head h4{
-  font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
-  color:var(--alert);margin:0 0 4px;
-}
-.contra-head p{font-size:11px;line-height:1.45;color:var(--ink-dim);margin:0 0 11px;max-width:76ch}
-.contra-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
-.contra-card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:9px;align-items:center}
-.contra-card .logo{aspect-ratio:3/2;border-radius:5px}
-.contra-card .logo .logo-falta b{font-size:10px}
-.contra-card .logo .logo-falta i{display:none}
-.contra-card .cn{font-size:11px;font-weight:600;color:var(--crema);line-height:1.2}
-.contra-card .cp{font-size:9.5px;line-height:1.35;color:var(--ink-faint);display:block;margin-top:2px}
-@media (max-width:860px){ .contra-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.brand[data-grupo="contra"]{border-left:2px solid var(--alert);background:rgba(201,106,90,.07)}
+.brand[data-grupo="contra"] .gr{color:var(--alert)}
 
 /* ---------- Charts ---------- */
 .chart{border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,2vw,24px);background:var(--espresso-2)}

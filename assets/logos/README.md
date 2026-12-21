@@ -65,9 +65,9 @@ Fijan la vara gráfica del rubro. No compiten por el mismo público.
 | `lune.svg` | Lune Croissanterie | @lunecroissant |
 | `ottolenghi.svg` | Ottolenghi | @ottolenghi |
 
-## Fuera de la clasificación · Contraindicaciones (4)
+## Grupo 4 · Contraindicaciones (4)
 
-No se puntúan ni cuentan para el contador. Son las cadenas que la clienta nombró como lo que no quiere ser.
+Las cadenas que la clienta nombró como lo que no quiere ser. Se clasifican por calidad gráfica como cualquier otra: una marca puede estar bien resuelta y aun así no servir como referencia.
 
 | Archivo | Marca | Instagram |
 |---|---|---|
@@ -76,4 +76,4 @@ No se puntúan ni cuentan para el contador. Son las cadenas que la clienta nombr
 | `costumbres-argentinas.svg` | Costumbres Argentinas | @costumbresargent |
 | `bonafide.svg` | Bonafide | @bonafidearg |
 
-Total: 30 marcas clasificables + 4 contraindicaciones.
+Total: 34 marcas.

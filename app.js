@@ -13,7 +13,8 @@
 const GRUPOS = {
   barrio:        { k:"Barrio",   t:"Pastelerías de barrio", d:"Uno o dos locales · competencia directa" },
   nacional:      { k:"Nacional", t:"Nacionales de escala",  d:"Marcas instaladas · horizonte de crecimiento" },
-  internacional: { k:"Interna­cional", t:"Internacionales",  d:"Referencia de calidad gráfica del rubro" }
+  internacional: { k:"Interna­cional", t:"Internacionales",  d:"Referencia de calidad gráfica del rubro" },
+  contra:        { k:"Contra",   t:"Contraindicaciones",    d:"Lo que la clienta no quiere ser · se puntúan igual" }
 };
 
 const MARCAS = [
@@ -51,24 +52,18 @@ const MARCAS = [
   { s:"tartine",          n:"Tartine Bakery",        o:"US", g:"internacional" },
   { s:"levain",           n:"Levain Bakery",         o:"US", g:"internacional" },
   { s:"lune",             n:"Lune Croissanterie",    o:"AU", g:"internacional" },
-  { s:"ottolenghi",       n:"Ottolenghi",            o:"UK", g:"internacional" }
+  { s:"ottolenghi",       n:"Ottolenghi",            o:"UK", g:"internacional" },
+
+  // 4 · Contraindicaciones declaradas por la clienta.
+  // Se clasifican como cualquier otra: la calidad gráfica de una marca
+  // es independiente de que sirva o no como referencia para este caso.
+  { s:"medialunas-del-abuelo", n:"Medialunas del Abuelo", o:"AR", g:"contra", flag:"contra", nota:"franquicia" },
+  { s:"dulce-hora",            n:"Dulce Hora",            o:"AR", g:"contra", flag:"contra", nota:"panadería de paso" },
+  { s:"costumbres-argentinas", n:"Costumbres Argentinas", o:"AR", g:"contra", flag:"contra", nota:"cadena" },
+  { s:"bonafide",              n:"Bonafide",              o:"AR", g:"contra", flag:"contra", nota:"café masivo" }
 ];
 
-/* Fuera de los tres grupos y fuera de la clasificación: las cadenas que
-   la clienta nombró como contraindicación. No se puntúan ni se cuentan;
-   están para marcar el borde del territorio. */
-const CONTRA = [
-  { s:"medialunas-del-abuelo", n:"Medialunas del Abuelo", o:"AR", flag:"contra",
-    por:"Franquicia · precio y volumen" },
-  { s:"dulce-hora",            n:"Dulce Hora",            o:"AR", flag:"contra",
-    por:"Panadería de paso, no pastelería" },
-  { s:"costumbres-argentinas", n:"Costumbres Argentinas", o:"AR", flag:"contra",
-    por:"Nostalgia genérica, marca de cadena" },
-  { s:"bonafide",              n:"Bonafide",              o:"AR", flag:"contra",
-    por:"Café masivo, dulce como accesorio" }
-];
-
-const PORSLUG = Object.fromEntries(MARCAS.concat(CONTRA).map(m => [m.s, m]));
+const PORSLUG = Object.fromEntries(MARCAS.map(m => [m.s, m]));
 
 /* ---------- Ejemplos por lámina ----------
    Clasificación PRELIMINAR del estudio. Al cargar los logos
@@ -282,7 +277,7 @@ function pintarMarcas(){
     el.innerHTML =
       logoHTML(m.s, "mini") +
       '<span class="nm">'+m.n+
-        '<span class="or">'+m.o+(m.nota ? " · "+m.nota : "")+(m.flag==="contra" ? " · contraindicación" : "")+'</span>' +
+        '<span class="or">'+m.o+(m.nota ? " · "+m.nota : "")+'</span>' +
       '</span>' +
       '<span class="gr">'+(GRUPOS[m.g] ? GRUPOS[m.g].k : "")+'</span>';
 
@@ -361,18 +356,6 @@ function pintarSeccion(id, datos, extra){
       nota +
     '</article>';
   }).join("");
-}
-
-/* Las contraindicaciones no se clasifican: se muestran y se leen. */
-function pintarContra(){
-  const cont = document.getElementById("contraRow");
-  if(!cont) return;
-  cont.innerHTML = CONTRA.map(m =>
-    '<div class="contra-card">' +
-      logoHTML(m.s) +
-      '<span class="cn">'+m.n+'<span class="cp">'+m.por+'</span></span>' +
-    '</div>'
-  ).join("");
 }
 
 function pintarUsos(){
@@ -498,7 +481,6 @@ function init(){
      "Incorpora “café” cuando abra el local."]
   ]);
   pintarUsos();
-  pintarContra();
   pintarSoportes();
   pintarParams();
   pintarGrafico();
