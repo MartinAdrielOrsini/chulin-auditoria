@@ -6,7 +6,7 @@ Sigue el método de gestión técnica de la identidad de **Norberto Chaves y Ra�
 
 ## Contenido
 
-1. Perfil de la institución
+1. Perfil de la institución y números del caso
 2. Contexto marcario — perfiles, calidad gráfica, tipologías, análisis cromático
 3. Necesidades identificatorias
 4. Estrategia de marca
@@ -28,12 +28,25 @@ La clasificación se guarda en el navegador (`localStorage`), así que se conser
 - Los **parámetros de rendimiento** son el grado exigible derivado del perfil, no una evaluación de una marca existente.
 - La **valoración de calidad gráfica** la hace el diseñador: la web solo la registra y la grafica.
 
+## Imágenes
+
+La presentación espera dos carpetas de imágenes. Mientras falten, no se rompe nada: los logotipos muestran el monograma de iniciales y las fotos un marcador de pendiente.
+
+- **`assets/logos/`** — un archivo por marca, nombrado con su slug (`laduree.svg`, `havanna.png`…). Se prueban las extensiones `.svg`, `.png`, `.jpg` y `.webp` en ese orden. La lista completa de nombres está en el README de esa carpeta.
+- **`assets/usos/`** — nueve referencias de implantación, de `01.jpg` a `09.jpg`. El README de la carpeta dice qué va en cada una.
+
+El contador de la lámina 06 muestra cuántos logotipos están cargados.
+
+Los logotipos son marcas de terceros y se usan acá con fines de análisis comparativo. No están versionados en el repositorio original: los aporta el diseñador.
+
 ## Estructura
 
 ```
-index.html     las 15 láminas
-styles.css     paleta espresso / crema / arcilla
-app.js         marcas, parámetros, animaciones y navegación
+index.html        las 16 láminas
+styles.css        paleta espresso / crema / arcilla
+app.js            marcas, parámetros, animaciones y navegación
+assets/logos/     logotipos del sector
+assets/usos/      referencias de implantación
 ```
 
 Sin dependencias ni build. Se abre directamente o se publica con GitHub Pages.
