@@ -365,17 +365,20 @@ body.arrastrando .tile{cursor:grabbing}
 .aban-ficha .logo{
   width:46px;aspect-ratio:3/2;padding:4px;border-radius:4px;
   box-shadow:0 0 0 1.5px var(--c,transparent);
-  transform-origin:var(--org,center bottom);
-  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
 }
 .aban-gota{width:7px;height:7px;border-radius:50%;background:var(--c);
            box-shadow:0 0 0 1.5px var(--espresso)}
 
-/* Lupa: el logo crece sobre el resto para poder mirarlo de verdad. */
-.aban-ficha:hover{z-index:30}
-.aban-ficha:hover .logo{
+/* Lupa: el logo crece sobre el resto para poder mirarlo de verdad.
+   Vale para las del eje y también para las que no tienen matiz. */
+.zoomable .logo{
+  transform-origin:var(--org,center bottom);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.zoomable:hover{z-index:30}
+.zoomable:hover .logo{
   transform:scale(3.8);
-  box-shadow:0 0 0 1.5px var(--c),0 14px 38px rgba(0,0,0,.6);
+  box-shadow:0 0 0 1.5px var(--c,var(--crema-2)),0 14px 38px rgba(0,0,0,.6);
 }
 .aban-nombre{
   position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);
@@ -384,10 +387,10 @@ body.arrastrando .tile{cursor:grabbing}
   padding:3px 8px;border-radius:999px;white-space:nowrap;
   opacity:0;pointer-events:none;transition:opacity .2s var(--ease);
 }
-.aban-ficha:hover .aban-nombre{opacity:1}
+.zoomable:hover .aban-nombre{opacity:1}
 @media (prefers-reduced-motion:reduce){
-  .aban-ficha .logo{transition:none}
-  .aban-ficha:hover .logo{transform:scale(2.4)}
+  .zoomable .logo{transition:none}
+  .zoomable:hover .logo{transform:scale(2.4)}
 }
 
 /* La barra del espectro: el eje mismo, dibujado con su propio dato. */
@@ -409,11 +412,12 @@ body.arrastrando .tile{cursor:grabbing}
 .aban-pie{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
           gap:clamp(24px,3.4vw,56px);margin-top:14px;align-items:start}
 .acrom{border-top:2px solid var(--rule);padding-top:16px}
-.acrom p{font-size:12px;line-height:1.5;color:var(--ink-faint);margin-bottom:12px;max-width:46ch}
+.acrom p{font-size:12px;line-height:1.5;color:var(--ink-faint);margin-bottom:10px;max-width:48ch}
+.acrom-h2{margin-top:13px}
 .acrom-row{display:flex;flex-wrap:wrap;gap:6px}
 /* El ancho va en la ficha, no en .logo: .logo.mini es width:100% y gana
    por orden en la hoja, así que el padre es el que tiene que medir. */
-.acrom-chip{display:block;flex:none;width:52px}
+.acrom-chip{position:relative;display:block;flex:none;width:52px}
 .acrom-row .logo{aspect-ratio:3/2;padding:4px;border-radius:4px}
 .aban-pie .finding{margin-top:0}
 .aban-pie .finding li{font-size:12.5px;margin-bottom:7px}

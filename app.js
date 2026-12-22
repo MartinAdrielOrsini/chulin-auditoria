@@ -107,7 +107,6 @@ const ESPECTRO = [
   { s:"maru-botana",           c:"#CC042E", h:347, sat:0.98 },
   { s:"bonafide",              c:"#E4012C", h:349, sat:1.00 },
   { s:"ottolenghi",            c:"#E4012C", h:349, sat:1.00 },
-  { s:"nemoral",               c:"#95686D", h:353, sat:0.30, multi:true },
   { s:"mamuschka",             c:"#FF1730", h:354, sat:0.91 },
   { s:"andys-bakeshop",        c:"#E6121E", h:357, sat:0.92 },
   { s:"dulce-hora",            c:"#D2111A", h:357, sat:0.92 }
@@ -115,6 +114,10 @@ const ESPECTRO = [
 
 const ACROMATICAS = ["betular","cedric-grolet","pierre-herme","lune","ninina",
                      "tartine","mada","atelier-fuerza","demente"];
+
+/* Fuera del eje: tiene tantos colores como letras, así que ningún
+   matiz la representa. Queda anotada, no medida. */
+const MULTICOLOR = ["nemoral"];
 
 /* El eje no arranca en rojo: se gira el origen a los 6° para que la
    lámina abra en tierra y terracota y cierre con el amontonamiento
@@ -622,7 +625,7 @@ function pintarAbanico(){
     '<div class="aban-pista" style="--filas:'+altura+'">' +
       fichas.map(m => {
         const org = m.x < 12 ? "left bottom" : m.x > 88 ? "right bottom" : "center bottom";
-        return '<div class="aban-ficha" style="left:'+m.x+'%;--fila:'+m.f+';--c:'+m.c+';--org:'+org+'">' +
+        return '<div class="aban-ficha zoomable" style="left:'+m.x+'%;--fila:'+m.f+';--c:'+m.c+';--org:'+org+'">' +
           logoColorHTML(m.s) +
           '<span class="aban-nombre">'+(PORSLUG[m.s]?.n || m.s)+'</span>' +
           '<span class="aban-gota"></span>' +
@@ -632,13 +635,19 @@ function pintarAbanico(){
     '<div class="aban-espectro" aria-hidden="true" style="background:linear-gradient(to right,'+paradas.join(",")+')"></div>' +
     '<div class="aban-tramos">'+tramos+'</div>';
 
+  const chip = (s, i, total) =>
+    '<span class="acrom-chip zoomable" style="--org:' +
+      (i < 2 ? "left bottom" : i > total - 3 ? "right bottom" : "center bottom") + '">' +
+      logoHTML(s, "mini") +
+      '<span class="aban-nombre">'+(PORSLUG[s]?.n || s)+'</span>' +
+    '</span>';
+
   const ac = document.getElementById("acromaticas");
-  if(ac){
-    ac.innerHTML = ACROMATICAS.map(s =>
-      '<span class="acrom-chip" title="'+(PORSLUG[s]?.n || s)+'">' +
-        logoHTML(s, "mini") +
-      '</span>').join("");
-  }
+  if(ac) ac.innerHTML = ACROMATICAS.map((s,i) => chip(s, i, ACROMATICAS.length)).join("");
+
+  const mc = document.getElementById("multicolor");
+  if(mc) mc.innerHTML = MULTICOLOR.map((s,i) => chip(s, 0, 1)).join("");
+
   const n = document.getElementById("acromCount");
   if(n) n.textContent = ACROMATICAS.length;
 }
