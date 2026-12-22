@@ -68,25 +68,66 @@ const PORSLUG = Object.fromEntries(MARCAS.map(m => [m.s, m]));
    Clasificación PRELIMINAR del estudio. Al cargar los logos
    se confirma o se corrige moviendo el slug de columna.      */
 const TIPOLOGIAS = [
-  { k:"Logotipo solo",            sub:"Claro, simple, reproducible",
-    ej:["laduree","havanna","ottolenghi"] },
-  { k:"Logotipo + monograma",     sub:"Firma completa y firma mínima",
-    ej:["demente","levain","tallarica"], pick:true },
-  { k:"Logotipo + símbolo figurativo", sub:"Carácter narrativo",
-    ej:["rapa-nui","mamuschka","nucha"], alert:true }
+  { k:"Logotipo solo",        sub:"Un solo signo: el nombre dibujado",
+    ej:["laduree","ottolenghi","rapa-nui"] },
+  { k:"Logotipo + monograma", sub:"Firma completa y firma mínima",
+    ej:["betular","bonafide","pierre-herme"], pick:true },
+  { k:"Logotipo + símbolo",   sub:"Dos signos separables",
+    ej:["cedric-grolet","magnolia","arpegio"] },
+  { k:"Logosímbolo",          sub:"Nombre y símbolo fundidos en una pieza",
+    ej:["maru-botana","brooklyn-bakery","dulce-hora"], alert:true }
 ];
 
-const CROMATICO = [
-  { k:"Pasteles",         sub:"Dulzura, infancia, celebración",
-    sw:["#F3C9D4","#F7DCC4","#CFE0D8","#D9D2EA"],
-    ej:["maru-botana","magnolia","despierta-carola"] },
-  { k:"Cálidos saturados",sub:"Volumen, promoción, escala",
-    sw:["#C8312B","#E8A317","#7A4A1E","#2E6B35"],
-    ej:["havanna","rapa-nui","mamuschka"], alert:true },
-  { k:"Neutros cálidos",  sub:"Materia, oficio, producto fino",
-    sw:["#F2EBE1","#D7C3AE","#A5714F","#1C1713"],
-    ej:["tartine","ottolenghi","atelier-fuerza"], pick:true }
+/* ---------- Abanico cromático ----------
+   El color de cada marca no es una decisión nuestra: se midió sobre el
+   logotipo a color (tono dominante por área de los píxeles cromáticos).
+   `h` es el matiz en grados; las acromáticas no tienen matiz y van
+   aparte. El eje es el espectro completo, así los huecos del sector
+   quedan a la vista.                                                   */
+const ESPECTRO = [
+  { s:"nucha",                 c:"#E21D1A", h:1,   sat:0.88 },
+  { s:"medialunas-del-abuelo", c:"#703C31", h:10,  sat:0.56 },
+  { s:"ophelia-cakes",         c:"#F6CAC1", h:10,  sat:0.22 },
+  { s:"despierta-carola",      c:"#A24D39", h:11,  sat:0.65 },
+  { s:"arpegio",               c:"#462917", h:23,  sat:0.67 },
+  { s:"merienda",              c:"#B3913D", h:43,  sat:0.66 },
+  { s:"laduree",               c:"#A59362", h:44,  sat:0.41 },
+  { s:"tallarica",             c:"#EFD485", h:45,  sat:0.44 },
+  { s:"havanna",               c:"#FDD10D", h:49,  sat:0.95 },
+  { s:"magnolia",              c:"#A1C5BB", h:163, sat:0.18 },
+  { s:"mutzi",                 c:"#30685B", h:166, sat:0.54 },
+  { s:"angelina",              c:"#52B8A3", h:168, sat:0.55 },
+  { s:"costumbres-argentinas", c:"#58A3D4", h:204, sat:0.58 },
+  { s:"brooklyn-bakery",       c:"#2C4690", h:224, sat:0.69 },
+  { s:"levain",                c:"#000197", h:240, sat:1.00 },
+  { s:"rapa-nui",              c:"#342344", h:271, sat:0.49 },
+  { s:"chalu",                 c:"#791E3D", h:340, sat:0.75 },
+  { s:"maru-botana",           c:"#CC042E", h:347, sat:0.98 },
+  { s:"bonafide",              c:"#E4012C", h:349, sat:1.00 },
+  { s:"ottolenghi",            c:"#E4012C", h:349, sat:1.00 },
+  { s:"nemoral",               c:"#95686D", h:353, sat:0.30, multi:true },
+  { s:"mamuschka",             c:"#FF1730", h:354, sat:0.91 },
+  { s:"andys-bakeshop",        c:"#E6121E", h:357, sat:0.92 },
+  { s:"dulce-hora",            c:"#D2111A", h:357, sat:0.92 }
 ];
+
+const ACROMATICAS = ["betular","cedric-grolet","pierre-herme","lune","ninina",
+                     "tartine","mada","atelier-fuerza","demente"];
+
+/* Tramos del espectro, para poder nombrar en palabras lo que el color
+   dice en imagen: nadie debería depender del matiz para leer la lámina. */
+const TRAMOS = [
+  { d:[0,32],    n:"Rojo y tierra" },
+  { d:[32,62],   n:"Ámbar y dorado" },
+  { d:[62,150],  n:"Verde amarillo", vacio:true },
+  { d:[150,185], n:"Verde y jade" },
+  { d:[185,250], n:"Azul" },
+  { d:[250,285], n:"Violeta" },
+  { d:[285,335], n:"Magenta y rosa", vacio:true },
+  { d:[335,360], n:"Rojo y vino" }
+];
+
+
 
 const TIPO_MARCARIO = [
   { k:"Logotipo tipográfico retocado", sub:"Singularidad con reproducibilidad total",
@@ -206,6 +247,18 @@ function logoHTML(slug, clase){
            '<img alt="Logotipo de '+m.n+'" src="assets/logos/'+slug+'.png" ' +
              'draggable="false" data-step="0" data-slug="'+slug+'">' +
            '<span class="logo-falta"><b>'+iniciales(m.n)+'</b><i>falta logo</i></span>' +
+         '</span>';
+}
+
+/* Versión a color, solo para el abanico cromático: el resto de la
+   presentación usa la monocroma, que compara formas y no colores.
+   Si falta el archivo a color, cae en la monocroma de siempre. */
+function logoColorHTML(slug){
+  const m = PORSLUG[slug];
+  if(!m) return "";
+  return '<span class="logo mini" data-slug="'+slug+'">' +
+           '<img alt="Logotipo de '+m.n+'" src="assets/logos/color/'+slug+'.png" ' +
+             'draggable="false" onerror="this.onerror=null;this.src=\'assets/logos/'+slug+'.png\'">' +
          '</span>';
 }
 
@@ -512,6 +565,65 @@ function pintarSeccion(id, datos, extra){
   }).join("");
 }
 
+/* ---------- Abanico cromático ----------
+   Eje x = matiz, 0 a 360. Las fichas se apilan hacia arriba cuando
+   caen en el mismo tramo, así la altura de cada grupo es la cantidad
+   de marcas y los huecos del espectro quedan vacíos de verdad.     */
+function pintarAbanico(){
+  const cont = document.getElementById("abanico");
+  if(!cont) return;
+
+  /* Enjambre: la posición manda, pero si dos marcas comparten matiz la
+     segunda sube de fila; agotadas las filas, corre apenas a la derecha.
+     El corrimiento es de un ancho de ficha, así un amontonamiento se ve
+     como lo que es —una mancha densa— sin falsear el tramo.            */
+  const PASO  = 3.4;          // ancho de ficha, en % del eje
+  const FILAS = 4;            // pila máxima antes de correr al costado
+  const filas = new Array(FILAS).fill(-Infinity);
+
+  const fichas = ESPECTRO.map(m => {
+    let x = (m.h / 360) * 100;
+    let f = filas.findIndex(ult => x - ult >= PASO);
+    if(f === -1){
+      f = filas.indexOf(Math.min(...filas));
+      x = filas[f] + PASO;
+    }
+    filas[f] = x;
+    return { ...m, x, f };
+  });
+  const altura = Math.max(...fichas.map(f => f.f)) + 1;
+
+  const tramos = TRAMOS.map(t => {
+    const n = ESPECTRO.filter(m => m.h >= t.d[0] && m.h < t.d[1]).length;
+    const ini = (t.d[0]/360)*100, fin = (t.d[1]/360)*100;
+    return '<div class="tramo'+(n ? "" : " vacio")+'" style="left:'+ini+'%;width:'+(fin-ini)+'%">' +
+             '<b>'+t.n+'</b><i>'+(n ? n + (n===1?" marca":" marcas") : "sin ocupar")+'</i>' +
+           '</div>';
+  }).join("");
+
+  cont.innerHTML =
+    '<div class="aban-pista" style="--filas:'+altura+'">' +
+      fichas.map(m =>
+        '<div class="aban-ficha" style="left:'+m.x+'%;--fila:'+m.f+';--c:'+m.c+'" ' +
+             'title="'+(PORSLUG[m.s]?.n || m.s)+' · '+m.c+(m.multi?" · multicolor":"")+'">' +
+          '<span class="aban-logo">'+logoColorHTML(m.s)+'</span>' +
+          '<span class="aban-gota"></span>' +
+        '</div>').join("") +
+    '</div>' +
+    '<div class="aban-espectro" aria-hidden="true"></div>' +
+    '<div class="aban-tramos">'+tramos+'</div>';
+
+  const ac = document.getElementById("acromaticas");
+  if(ac){
+    ac.innerHTML = ACROMATICAS.map(s =>
+      '<span class="acrom-chip" title="'+(PORSLUG[s]?.n || s)+'">' +
+        logoHTML(s, "mini") +
+      '</span>').join("");
+  }
+  const n = document.getElementById("acromCount");
+  if(n) n.textContent = ACROMATICAS.length;
+}
+
 function pintarUsos(){
   const cont = document.getElementById("usosGrid");
   if(!cont) return;
@@ -609,21 +721,14 @@ function init(){
     ["El monograma cubre los formatos donde el nombre completo no entra.",
      "Secundario en jerarquía, <b>primario en frecuencia de uso</b>.",
      "Obliga a diseñarlo con el mismo cuidado que al logotipo."],
-    ["Torta, cupcake, batidor, rodillo: el repertorio del sector.",
-     "Describe la actividad y cede identificación propia al género.",
-     "Además excluiría los productos salados de la oferta."]
+    ["Dos signos que funcionan juntos pero también por separado.",
+     "El símbolo gana autonomía con los años; antes de eso, siempre acompañado.",
+     "Más piezas que mantener coherentes y más tiempo hasta que rinda."],
+    ["Nombre y símbolo fundidos: no se pueden usar por separado.",
+     "Buena presencia en una pieza, rígido en todas las demás.",
+     "Es la forma del sello y del escudo, el gesto que lee a franquicia."]
   ]);
-  pintarSeccion("cromatico", CROMATICO, [
-    ["El código más usado y el más previsible del rubro.",
-     "Buena empatía inmediata, <b>singularidad casi nula</b>.",
-     "Contradice el precio: lo tierno se lee barato."],
-    ["Territorio de la panificación masiva y la franquicia.",
-     "Alta vocatividad, baja jerarquía percibida.",
-     "Contraindicación declarada por la comitente."],
-    ["Crudo, kraft, hueso, tostado, tinta.",
-     "Excelente rendimiento a una tinta y sobre papel madera.",
-     "Calidez sin azúcar: el registro adulto del rubro."]
-  ]);
+  pintarAbanico();
   pintarSeccion("tipomarcario", TIPO_MARCARIO, [
     ["Familia existente de calidad con ajustes de espaciado, proporción y remates.",
      "Decisión de autor sobre la tilde y el encuentro de la “Ch”.",

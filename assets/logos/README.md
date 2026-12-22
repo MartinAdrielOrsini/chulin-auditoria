@@ -6,6 +6,14 @@ Dejá acá un archivo por marca. El nombre del archivo tiene que ser **exactamen
 
 Mientras falte un archivo, la tarjeta muestra el monograma de iniciales y el contador de la lámina 06 lo refleja. No se rompe nada.
 
+## Dos juegos de archivos
+
+- `assets/logos/<slug>.png` — **versión monocroma**. Es la que usa todo el deck:
+  la grilla de calidad gráfica, tipologías y tipo marcario comparan *formas*, y
+  el color ahí sería ruido.
+- `assets/logos/color/<slug>.png` — **versión a color**, usada solo en el abanico
+  cromático de la lámina 09. Si falta, esa ficha cae en la monocroma.
+
 ## Recomendaciones
 
 - **SVG** siempre que se pueda: escala sin perder y pesa poco.
