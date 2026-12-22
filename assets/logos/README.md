@@ -58,7 +58,6 @@ Fijan la vara gráfica del rubro. No compiten por el mismo público.
 | `pierre-herme.svg` | Pierre Hermé | @pierrehermeofficial |
 | `cedric-grolet.svg` | Cédric Grolet | @cedricgrolet |
 | `angelina.svg` | Angelina | @angelina_paris |
-| `dominique-ansel.svg` | Dominique Ansel | @dominiqueansel |
 | `magnolia.svg` | Magnolia Bakery | @magnoliabakery |
 | `tartine.svg` | Tartine Bakery | @tartinebakery |
 | `levain.svg` | Levain Bakery | @levainbakery |

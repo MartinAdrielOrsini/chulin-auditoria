@@ -224,64 +224,113 @@ h4{
 }
 .btn:hover{color:var(--espresso);background:var(--crema);border-color:var(--crema)}
 
-.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
-.bucket{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--espresso-2)}
-.bucket[data-level="alta"]{border-color:rgba(242,205,178,.45)}
-.bucket[data-level="media"]{border-color:rgba(206,144,104,.4)}
-.bucket[data-level="baja"]{border-color:rgba(146,96,63,.45)}
-.bucket header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--espresso-3);
-}
-.bucket h4{margin:0;color:var(--crema)}
-.bucket[data-level="alta"] h4{color:var(--arcilla-hi)}
-.bucket[data-level="media"] h4{color:var(--arcilla-mid)}
-.bucket[data-level="baja"] h4{color:#C08A68}
-.bucket[data-level="sin"] h4{color:var(--ink-faint)}
-.bucket .cnt{
-  font-family:var(--display);font-size:19px;font-weight:400;color:var(--crema);
-  font-variant-numeric:tabular-nums;
-}
-.drop{
-  padding:10px;display:flex;flex-direction:column;gap:6px;
-  max-height:min(42vh,420px);overflow-y:auto;min-height:90px;
-}
-.drop::-webkit-scrollbar{width:5px}
-.drop::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+/* ---------- Tier list de calidad gráfica ---------- */
+.tiers{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+/* La lámina de clasificación pide más superficie que las demás:
+   titular más chico, menos aire arriba, el pool con scroll propio. */
+.tierslide{padding-top:clamp(44px,6vh,74px);padding-bottom:clamp(28px,4vh,48px)}
+.tierslide h2{font-size:clamp(30px,4.3vw,56px);margin-bottom:.2em}
+.tierslide .lede{margin-bottom:18px;max-width:78ch;font-size:clamp(14px,1.25vw,16px)}
+.tierslide .src{margin-top:12px;max-width:none}
 
-.brand{
-  display:flex;align-items:center;gap:9px;
-  background:var(--espresso-3);border:1px solid transparent;border-radius:7px;
-  padding:7px 9px;cursor:pointer;transition:.18s var(--ease);
+.tier{
+  display:grid;grid-template-columns:clamp(96px,10vw,142px) minmax(0,1fr);
+  border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  background:var(--espresso-2);transition:.18s var(--ease);
+}
+.tier[data-level="alta"]{border-color:rgba(242,205,178,.42)}
+.tier[data-level="media"]{border-color:rgba(206,144,104,.38)}
+.tier[data-level="baja"]{border-color:rgba(146,96,63,.42)}
+.tier.pool{border-style:dashed;background:transparent}
+
+.tier-lab{
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  padding:14px clamp(10px,1.1vw,16px);background:var(--espresso-3);
+  border-right:1px solid var(--rule);
+}
+.tier-lab b{
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--crema);line-height:1.2;
+}
+.tier-lab i{
+  font-family:var(--display);font-style:normal;font-size:clamp(20px,2.1vw,30px);
+  line-height:1;color:var(--ink-faint);font-variant-numeric:tabular-nums;
+}
+.tier[data-level="alta"] .tier-lab{background:rgba(242,205,178,.1)}
+.tier[data-level="alta"] .tier-lab b{color:var(--arcilla-hi)}
+.tier[data-level="media"] .tier-lab{background:rgba(206,144,104,.09)}
+.tier[data-level="media"] .tier-lab b{color:var(--arcilla-mid)}
+.tier[data-level="baja"] .tier-lab{background:rgba(146,96,63,.12)}
+.tier[data-level="baja"] .tier-lab b{color:#C08A68}
+.tier.pool .tier-lab{background:transparent;border-right-style:dashed}
+.tier.pool .tier-lab b{color:var(--ink-faint)}
+
+.tier-drop{
+  display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px;
+  padding:9px clamp(10px,1.1vw,14px);
+  min-height:clamp(70px,8.4vh,88px);
+}
+.tier.pool .tier-drop{
+  min-height:clamp(88px,10vh,110px);
+  max-height:clamp(152px,24vh,268px);overflow-y:auto;
+}
+.tier-drop::-webkit-scrollbar{width:5px}
+.tier-drop::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+.tier.recibiendo{border-color:var(--arcilla);background:rgba(201,139,101,.12)}
+.tier.recibiendo .tier-drop{outline:1px dashed var(--arcilla);outline-offset:-5px;border-radius:8px}
+
+/* ---------- Ficha arrastrable ---------- */
+.tile{
+  position:relative;flex:none;width:clamp(84px,7.4vw,106px);
+  display:flex;flex-direction:column;gap:4px;
+  padding:6px 5px;border-radius:9px;
+  background:var(--espresso-3);border:1px solid transparent;
+  cursor:grab;touch-action:none;user-select:none;
+  transition:border-color .16s var(--ease),transform .16s var(--ease);
   animation:pop .3s var(--ease) both;
 }
-.brand:hover{border-color:var(--arcilla);transform:translateX(2px)}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-.brand .mono{
-  width:26px;height:26px;flex:none;border-radius:5px;display:grid;place-items:center;
-  background:var(--crema);color:var(--espresso);
-  font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:-.02em;
-}
-.brand .nm{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;font-size:12px;font-weight:500;line-height:1.25;color:var(--crema)}
-.brand .or{display:block;font-size:9.5px;color:var(--ink-faint);letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
-.brand[data-flag="contra"] .mono{background:var(--alert);color:var(--crema)}
+.tile:hover{border-color:var(--arcilla);transform:translateY(-2px)}
+.tile:focus-visible{outline:2px solid var(--arcilla);outline-offset:2px}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 
-/* Etiqueta de grupo: barrio / nacional / internacional */
-.brand .gr{
-  flex:none;align-self:center;max-width:88px;
-  font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  line-height:1.15;text-align:right;color:var(--ink-faint);
+.tile .logo{width:100%;aspect-ratio:3/2;border-radius:5px}
+.tile .tn{
+  font-size:9px;line-height:1.2;font-weight:600;color:var(--ink-dim);
+  text-align:center;letter-spacing:.01em;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  min-height:2.4em;
 }
-.brand[data-grupo="barrio"]{border-left:2px solid var(--arcilla-hi)}
-.brand[data-grupo="nacional"]{border-left:2px solid var(--arcilla-mid)}
-.brand[data-grupo="internacional"]{border-left:2px solid var(--arcilla-lo)}
-.brand[data-grupo="barrio"] .gr{color:var(--arcilla-hi)}
-.brand[data-grupo="nacional"] .gr{color:var(--arcilla-mid)}
-.brand[data-grupo="internacional"] .gr{color:var(--arcilla-lo)}
-@media (max-width:860px){ .brand .gr{display:none} }
+.tile:hover .tn{color:var(--crema)}
 
-.brand[data-grupo="contra"]{border-left:2px solid var(--alert);background:rgba(201,106,90,.07)}
-.brand[data-grupo="contra"] .gr{color:var(--alert)}
+/* Filete de grupo, arriba de la ficha */
+.tile .tg{position:absolute;top:0;left:9px;right:9px;height:2px;border-radius:0 0 2px 2px}
+.tile[data-grupo="barrio"] .tg{background:var(--arcilla-hi)}
+.tile[data-grupo="nacional"] .tg{background:var(--arcilla-mid)}
+.tile[data-grupo="internacional"] .tg{background:var(--arcilla-lo)}
+.tile[data-grupo="contra"] .tg{background:var(--alert)}
+.tile[data-grupo="contra"]{background:rgba(201,106,90,.1)}
+
+/* Mientras se arrastra */
+.tile.origen{opacity:.2}
+.tile.fantasma{
+  position:fixed;top:0;left:0;z-index:999;pointer-events:none;
+  cursor:grabbing;animation:none;
+  border-color:var(--arcilla);box-shadow:0 14px 34px rgba(0,0,0,.5);
+  transform-origin:top left;
+}
+body.arrastrando{cursor:grabbing}
+body.arrastrando .tile{cursor:grabbing}
+
+@media (max-width:860px){
+  .tier{grid-template-columns:1fr}
+  .tier-lab{flex-direction:row;align-items:center;justify-content:space-between;
+            border-right:0;border-bottom:1px solid var(--rule);padding:9px 12px}
+  .tier-lab i{font-size:19px}
+  .tile{width:calc(33.333% - 5px)}
+  .tier-drop{min-height:58px}
+  .tier.pool .tier-drop{min-height:72px;max-height:42vh}
+  .tierslide .src{font-size:10px}
+}
 
 /* ---------- Charts ---------- */
 .chart{border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,2vw,24px);background:var(--espresso-2)}
@@ -447,14 +496,24 @@ h4{
    Los logos se muestran sobre panel claro: casi todos están
    diseñados para fondo blanco y sobre espresso se romperían.
    ============================================================ */
+/* display:block y no grid: dentro de una grilla el alto de la fila se
+   autodimensiona con la imagen y el height:100% del <img> queda sin
+   resolver, así que los logos altos se recortaban. En bloque el
+   aspect-ratio da un alto definido y el contain funciona siempre. */
 .logo{
-  position:relative;display:grid;place-items:center;
+  position:relative;display:block;
   background:var(--crema);border-radius:7px;overflow:hidden;
   width:100%;aspect-ratio:16/9;padding:12px;
 }
-.logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+/* width/height al 100% + contain: así el alto del panel manda siempre.
+   Con max-height el alto de la grilla quedaba indefinido y los logos
+   altos (Angelina, Magnolia) se recortaban abajo. */
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .logo.sin-logo img{display:none}
-.logo-falta{display:none;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.logo-falta{
+  display:none;position:absolute;inset:0;
+  flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+}
 .logo.sin-logo .logo-falta{display:flex}
 .logo-falta b{
   font-family:var(--display);font-size:17px;font-weight:600;
@@ -465,11 +524,11 @@ h4{
   color:rgba(28,23,19,.42);font-weight:700;
 }
 
-/* Miniatura dentro de la tarjeta de marca */
+/* Miniatura dentro de la ficha arrastrable */
 .logo.mini{
-  width:38px;height:28px;aspect-ratio:auto;flex:none;padding:4px;border-radius:5px;
+  width:100%;aspect-ratio:3/2;padding:7px;border-radius:5px;
 }
-.logo.mini .logo-falta b{font-size:11px}
+.logo.mini .logo-falta b{font-size:13px}
 .logo.mini .logo-falta i{display:none}
 
 /* Contador de logos cargados */
@@ -480,8 +539,12 @@ h4{
 .logocount.todo{color:var(--ok)}
 
 /* Grilla de ejemplos dentro de una columna */
-.ejemplos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.ejemplos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 4px}
 .ejemplos .ejemplo:first-child{grid-column:1 / -1}
+/* El ejemplo principal no necesita tanto alto: con logos reales
+   basta un 2:1 para que la lámina entre entera en pantalla. */
+.ejemplos .ejemplo:first-child .logo{aspect-ratio:2.35/1}
+.ejemplos .ejemplo:not(:first-child) .logo{aspect-ratio:1.9/1;padding:9px}
 .ejemplo{margin:0}
 .ejemplo figcaption{
   margin-top:5px;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;

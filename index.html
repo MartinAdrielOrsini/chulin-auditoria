@@ -162,7 +162,7 @@
 </section>
 
 <!-- 06 CALIDAD GRÁFICA -->
-<section class="slide wide" data-sec="02 · Contexto marcario" data-num="06">
+<section class="slide wide tierslide" data-sec="02 · Contexto marcario" data-num="06">
   <div class="wrap">
     <div class="head-row">
       <div>
@@ -170,21 +170,33 @@
         <h2 class="rv d1"><span class="h2n">2.</span> Calidad gráfica</h2>
       </div>
       <div class="tools rv d2">
-        <span class="logocount" id="logoCount">0 de 34 logotipos cargados</span>
+        <span class="logocount" id="logoCount">33 marcas</span>
         <button id="resetBtn" class="btn">Reiniciar</button>
         <button id="exportBtn" class="btn">Exportar JSON</button>
       </div>
     </div>
-    <p class="lede rv d2">Relevamiento del sector. <b>Hacé clic en cada marca</b> para moverla entre niveles; el gráfico se recalcula solo y la clasificación queda guardada en este navegador.</p>
-    <div class="scale rv d2" aria-hidden="true"><span>Alta</span><i></i><span>Baja</span></div>
+    <p class="lede rv d2"><b>Arrastrá cada marca</b> a su nivel de calidad gráfica, o hacele clic para bajarla un escalón. El gráfico se recalcula solo y queda guardado en este navegador.</p>
 
-    <div class="buckets" id="buckets">
-      <div class="bucket" data-level="alta"><header><h4>Alta</h4><b class="cnt">0</b></header><div class="drop" id="b-alta"></div></div>
-      <div class="bucket" data-level="media"><header><h4>Media</h4><b class="cnt">0</b></header><div class="drop" id="b-media"></div></div>
-      <div class="bucket" data-level="baja"><header><h4>Baja</h4><b class="cnt">0</b></header><div class="drop" id="b-baja"></div></div>
-      <div class="bucket" data-level="sin"><header><h4>Sin clasificar</h4><b class="cnt">0</b></header><div class="drop" id="b-sin"></div></div>
+    <div class="tiers rv d2" id="tiers">
+      <div class="tier" data-level="alta">
+        <div class="tier-lab"><b>Alta</b><i class="cnt">0</i></div>
+        <div class="tier-drop" id="b-alta"></div>
+      </div>
+      <div class="tier" data-level="media">
+        <div class="tier-lab"><b>Media</b><i class="cnt">0</i></div>
+        <div class="tier-drop" id="b-media"></div>
+      </div>
+      <div class="tier" data-level="baja">
+        <div class="tier-lab"><b>Baja</b><i class="cnt">0</i></div>
+        <div class="tier-drop" id="b-baja"></div>
+      </div>
+      <div class="tier pool" data-level="sin">
+        <div class="tier-lab"><b>Sin clasificar</b><i class="cnt">0</i></div>
+        <div class="tier-drop" id="b-sin"></div>
+      </div>
     </div>
-    <p class="src">34 marcas en cuatro grupos que no se comparan entre sí: <b>15 de barrio</b> (competencia real), <b>5 nacionales de escala</b> (horizonte de crecimiento), <b>10 internacionales</b> (vara gráfica del rubro) y <b>4 contraindicaciones</b> declaradas por la clienta, marcadas en rojo. Las contraindicaciones se puntúan igual que el resto: una marca puede estar bien resuelta y aun así no servir como referencia. Logotipos en <code>assets/logos/</code>.</p>
+
+    <p class="src">33 marcas en cuatro grupos, con su filete de color: <b>15 de barrio</b>, <b>5 nacionales de escala</b>, <b>9 internacionales</b> y <b>4 contraindicaciones</b> en rojo, que se puntúan igual que el resto — una marca puede estar bien resuelta y aun así no servir como referencia.</p>
   </div>
 </section>
 

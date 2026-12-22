@@ -13,7 +13,7 @@
 const GRUPOS = {
   barrio:        { k:"Barrio",   t:"Pastelerías de barrio", d:"Uno o dos locales · competencia directa" },
   nacional:      { k:"Nacional", t:"Nacionales de escala",  d:"Marcas instaladas · horizonte de crecimiento" },
-  internacional: { k:"Interna­cional", t:"Internacionales",  d:"Referencia de calidad gráfica del rubro" },
+  internacional: { k:"Internac.", t:"Internacionales",     d:"Referencia de calidad gráfica del rubro" },
   contra:        { k:"Contra",   t:"Contraindicaciones",    d:"Lo que la clienta no quiere ser · se puntúan igual" }
 };
 
@@ -47,7 +47,6 @@ const MARCAS = [
   { s:"pierre-herme",     n:"Pierre Hermé",          o:"FR", g:"internacional" },
   { s:"cedric-grolet",    n:"Cédric Grolet",         o:"FR", g:"internacional" },
   { s:"angelina",         n:"Angelina",              o:"FR", g:"internacional" },
-  { s:"dominique-ansel",  n:"Dominique Ansel",       o:"US", g:"internacional" },
   { s:"magnolia",         n:"Magnolia Bakery",       o:"US", g:"internacional" },
   { s:"tartine",          n:"Tartine Bakery",        o:"US", g:"internacional" },
   { s:"levain",           n:"Levain Bakery",         o:"US", g:"internacional" },
@@ -204,7 +203,7 @@ function logoHTML(slug, clase){
   const m = PORSLUG[slug];
   if(!m) return "";
   return '<span class="logo '+(clase||"")+'" data-slug="'+slug+'">' +
-           '<img alt="Logotipo de '+m.n+'" src="assets/logos/'+slug+'.svg" ' +
+           '<img alt="Logotipo de '+m.n+'" src="assets/logos/'+slug+'.png" ' +
              'data-step="0" data-slug="'+slug+'">' +
            '<span class="logo-falta"><b>'+iniciales(m.n)+'</b><i>falta logo</i></span>' +
          '</span>';
@@ -215,7 +214,7 @@ document.addEventListener("error", ev => {
   const img = ev.target;
   if(!(img instanceof HTMLImageElement) || !img.dataset.slug) return;
   const paso = parseInt(img.dataset.step || "0", 10);
-  const exts = ["svg","png","jpg","webp"];
+  const exts = ["png","svg","jpg","webp"];
   if(paso + 1 < exts.length){
     img.dataset.step = paso + 1;
     img.src = "assets/logos/" + img.dataset.slug + "." + exts[paso+1];
@@ -230,8 +229,9 @@ function actualizarContador(){
   const el = document.getElementById("logoCount");
   if(!el) return;
   const total = MARCAS.length;
-  el.textContent = conLogo.size + " de " + total + " logotipos cargados";
-  el.classList.toggle("todo", conLogo.size === total);
+  const faltan = total - conLogo.size;
+  el.textContent = faltan === 0 ? total + " marcas" : total + " marcas · faltan " + faltan + " logos";
+  el.classList.toggle("todo", faltan === 0);
 }
 
 /* Un logo que carga bien se cuenta una sola vez por slug */
@@ -258,6 +258,14 @@ function guardar(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(estado)); }catch(e){}
 }
 
+function contarTiers(){
+  CICLO.forEach(k => {
+    const b = document.querySelector('[data-level="'+k+'"] .cnt');
+    const z = document.getElementById("b-"+k);
+    if(b && z) b.textContent = z.children.length;
+  });
+}
+
 function pintarMarcas(){
   CICLO.forEach(k => { const z = document.getElementById("b-"+k); if(z) z.innerHTML = ""; });
 
@@ -266,37 +274,124 @@ function pintarMarcas(){
     const zona = document.getElementById("b-"+nivel);
     if(!zona) return;
 
-    const el = document.createElement("button");
-    el.className = "brand";
-    el.type = "button";
+    const el = document.createElement("div");
+    el.className = "tile";
+    el.tabIndex = 0;
+    el.dataset.slug = m.s;
     if(m.flag) el.dataset.flag = m.flag;
     if(m.g) el.dataset.grupo = m.g;
-    if(primeraPintada) el.style.animationDelay = Math.min(i*12, 320) + "ms";
+    if(primeraPintada) el.style.animationDelay = Math.min(i*14, 360) + "ms";
     else el.style.animation = "none";
-    el.title = "Clic para cambiar de nivel";
+    el.title = m.n + " · " + m.o + (m.nota ? " · " + m.nota : "") +
+               "\nArrastrala a un nivel, o hacele clic para bajar un escalón.";
     el.innerHTML =
       logoHTML(m.s, "mini") +
-      '<span class="nm">'+m.n+
-        '<span class="or">'+m.o+(m.nota ? " · "+m.nota : "")+'</span>' +
-      '</span>' +
-      '<span class="gr">'+(GRUPOS[m.g] ? GRUPOS[m.g].k : "")+'</span>';
-
-    el.addEventListener("click", () => {
-      const actual = estado[m.s] || "sin";
-      const sig = CICLO[(CICLO.indexOf(actual) + 1) % CICLO.length];
-      if(sig === "sin") delete estado[m.s]; else estado[m.s] = sig;
-      guardar(); pintarMarcas(); pintarGrafico();
-    });
+      '<span class="tn">'+m.n+'</span>' +
+      '<span class="tg" aria-hidden="true"></span>';
 
     zona.appendChild(el);
   });
 
   primeraPintada = false;
+  contarTiers();
+}
 
-  CICLO.forEach(k => {
-    const b = document.querySelector('.bucket[data-level="'+k+'"] .cnt');
-    const z = document.getElementById("b-"+k);
-    if(b && z) b.textContent = z.children.length;
+/* ---------- Mover una marca de nivel ---------- */
+function moverA(slug, nivel){
+  if(nivel === "sin") delete estado[slug]; else estado[slug] = nivel;
+  guardar(); pintarMarcas(); pintarGrafico();
+}
+
+/* ---------- Arrastrar con puntero (mouse, lápiz y touch) ----------
+   No usamos la API de drag & drop del navegador: con pointer events
+   el mismo código sirve en escritorio y en pantalla táctil, y el
+   fantasma que sigue al dedo se dibuja como queremos.              */
+const UMBRAL = 5;   // px antes de considerar que es un arrastre y no un clic
+
+function iniciarArrastre(){
+  const tiers = document.getElementById("tiers");
+  if(!tiers) return;
+
+  let activo = null;
+
+  tiers.addEventListener("pointerdown", ev => {
+    const tile = ev.target.closest(".tile");
+    if(!tile || ev.button === 2 || activo) return;
+    ev.preventDefault();
+    const r = tile.getBoundingClientRect();
+    activo = {
+      tile, slug: tile.dataset.slug, id: ev.pointerId,
+      x0: ev.clientX, y0: ev.clientY,
+      dx: ev.clientX - r.left, dy: ev.clientY - r.top,
+      w: r.width, h: r.height,
+      arrastrando: false, fantasma: null, zona: null
+    };
+    tile.setPointerCapture(ev.pointerId);
+  });
+
+  tiers.addEventListener("pointermove", ev => {
+    if(!activo || ev.pointerId !== activo.id) return;
+
+    if(!activo.arrastrando){
+      if(Math.hypot(ev.clientX - activo.x0, ev.clientY - activo.y0) < UMBRAL) return;
+      activo.arrastrando = true;
+      const f = activo.tile.cloneNode(true);
+      f.className = "tile fantasma";
+      f.style.width = activo.w + "px";
+      f.style.height = activo.h + "px";
+      document.body.appendChild(f);
+      activo.fantasma = f;
+      activo.tile.classList.add("origen");
+      document.body.classList.add("arrastrando");
+    }
+
+    activo.fantasma.style.transform =
+      "translate(" + (ev.clientX - activo.dx) + "px," + (ev.clientY - activo.dy) + "px)";
+
+    activo.fantasma.style.visibility = "hidden";
+    const bajo = document.elementFromPoint(ev.clientX, ev.clientY);
+    activo.fantasma.style.visibility = "";
+    const zona = bajo && bajo.closest(".tier");
+    if(zona !== activo.zona){
+      activo.zona?.classList.remove("recibiendo");
+      zona?.classList.add("recibiendo");
+      activo.zona = zona;
+    }
+  });
+
+  function soltar(ev){
+    if(!activo || ev.pointerId !== activo.id) return;
+    const a = activo; activo = null;
+
+    a.tile.classList.remove("origen");
+    a.fantasma?.remove();
+    a.zona?.classList.remove("recibiendo");
+    document.body.classList.remove("arrastrando");
+
+    if(!a.arrastrando){
+      // Fue un clic: baja un escalón y vuelve a empezar.
+      const actual = estado[a.slug] || "sin";
+      moverA(a.slug, CICLO[(CICLO.indexOf(actual) + 1) % CICLO.length]);
+      return;
+    }
+    const destino = a.zona && a.zona.dataset.level;
+    if(destino && destino !== (estado[a.slug] || "sin")) moverA(a.slug, destino);
+  }
+
+  tiers.addEventListener("pointerup", soltar);
+  tiers.addEventListener("pointercancel", soltar);
+
+  /* Teclado: 1 alta, 2 media, 3 baja, 0 sin clasificar. */
+  tiers.addEventListener("keydown", ev => {
+    const tile = ev.target.closest(".tile");
+    if(!tile) return;
+    const mapa = { "1":"alta", "2":"media", "3":"baja", "0":"sin" };
+    if(mapa[ev.key]){ ev.preventDefault(); moverA(tile.dataset.slug, mapa[ev.key]); }
+    else if(ev.key === "Enter" || ev.key === " "){
+      ev.preventDefault();
+      const actual = estado[tile.dataset.slug] || "sin";
+      moverA(tile.dataset.slug, CICLO[(CICLO.indexOf(actual) + 1) % CICLO.length]);
+    }
   });
 }
 
@@ -447,6 +542,7 @@ function activar(slide){
 function init(){
   cargar();
   pintarMarcas();
+  iniciarArrastre();
   pintarSeccion("tipologias", TIPOLOGIAS, [
     ["Único signo no opcional: toda institución necesita una forma de escribir su nombre.",
      "Máxima economía y máxima reproducibilidad.",
