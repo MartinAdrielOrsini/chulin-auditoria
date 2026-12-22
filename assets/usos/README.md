@@ -4,6 +4,10 @@ Nueve imágenes para la lámina **Usos clave**.
 
 Son **fotos de marcas del sector que ya existen**, resolviendo cada soporte. No son maquetas de Chulín: la idea es ver cómo se ve el problema antes de resolverlo, igual que el cuadro comparativo de la lámina de calidad gráfica.
 
+**Las nueve ya están cargadas.** Se recortan a 6:5 al prepararlas, así que si
+reemplazás alguna conviene entregarla con esa proporción o dejar aire arriba y
+abajo: la grilla recorta al centro.
+
 Nombres fijos, `.jpg`:
 
 | Archivo | Qué mostrar |
