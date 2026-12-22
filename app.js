@@ -204,7 +204,7 @@ function logoHTML(slug, clase){
   if(!m) return "";
   return '<span class="logo '+(clase||"")+'" data-slug="'+slug+'">' +
            '<img alt="Logotipo de '+m.n+'" src="assets/logos/'+slug+'.png" ' +
-             'data-step="0" data-slug="'+slug+'">' +
+             'draggable="false" data-step="0" data-slug="'+slug+'">' +
            '<span class="logo-falta"><b>'+iniciales(m.n)+'</b><i>falta logo</i></span>' +
          '</span>';
 }
@@ -323,9 +323,29 @@ function iniciarArrastre(){
 
   let activo = null;
 
+  /* Red de seguridad: si por lo que sea quedó un fantasma suelto
+     (el navegador se llevó el pointerup, por ejemplo), lo barremos
+     antes de empezar el siguiente arrastre. */
+  function barrerFantasmas(){
+    document.querySelectorAll(".tile.fantasma").forEach(f => f.remove());
+    document.querySelectorAll(".tier.recibiendo").forEach(t => t.classList.remove("recibiendo"));
+    document.querySelectorAll(".tile.origen").forEach(t => t.classList.remove("origen"));
+    document.body.classList.remove("arrastrando");
+  }
+
+  function terminar(a){
+    a.tile.classList.remove("origen");
+    a.fantasma?.remove();
+    a.zona?.classList.remove("recibiendo");
+    document.body.classList.remove("arrastrando");
+    try{ a.tile.releasePointerCapture(a.id); }catch(e){}
+  }
+
   tiers.addEventListener("pointerdown", ev => {
     const tile = ev.target.closest(".tile");
-    if(!tile || ev.button === 2 || activo) return;
+    if(!tile || ev.button === 2) return;
+    if(activo){ terminar(activo); activo = null; }
+    barrerFantasmas();
     ev.preventDefault();
     const r = tile.getBoundingClientRect();
     activo = {
@@ -335,10 +355,12 @@ function iniciarArrastre(){
       w: r.width, h: r.height,
       arrastrando: false, fantasma: null, zona: null
     };
-    tile.setPointerCapture(ev.pointerId);
+    try{ tile.setPointerCapture(ev.pointerId); }catch(e){}
   });
 
-  tiers.addEventListener("pointermove", ev => {
+  /* move y up van en window, no en #tiers: si el puntero sale de la
+     lámina o el navegador retira la captura, el arrastre igual cierra. */
+  window.addEventListener("pointermove", ev => {
     if(!activo || ev.pointerId !== activo.id) return;
 
     if(!activo.arrastrando){
@@ -369,13 +391,9 @@ function iniciarArrastre(){
   });
 
   function soltar(ev){
-    if(!activo || ev.pointerId !== activo.id) return;
+    if(!activo || (ev && ev.pointerId !== undefined && ev.pointerId !== activo.id)) return;
     const a = activo; activo = null;
-
-    a.tile.classList.remove("origen");
-    a.fantasma?.remove();
-    a.zona?.classList.remove("recibiendo");
-    document.body.classList.remove("arrastrando");
+    terminar(a);
 
     if(!a.arrastrando){
       // Fue un clic: baja un escalón y vuelve a empezar.
@@ -387,8 +405,13 @@ function iniciarArrastre(){
     if(destino && destino !== (estado[a.slug] || "sin")) moverA(a.slug, destino);
   }
 
-  tiers.addEventListener("pointerup", soltar);
-  tiers.addEventListener("pointercancel", soltar);
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+  /* Si el navegador arranca un arrastre nativo (la imagen del logo) o
+     retira la captura, cerramos igual para no dejar el fantasma colgado. */
+  window.addEventListener("dragstart", ev => { ev.preventDefault(); if(activo) soltar(ev); });
+  window.addEventListener("blur", () => { if(activo) soltar(null); });
+  tiers.addEventListener("lostpointercapture", ev => { if(activo && ev.pointerId === activo.id) soltar(ev); });
 
   /* Teclado: 1 alta, 2 media, 3 baja, 0 sin clasificar. */
   tiers.addEventListener("keydown", ev => {

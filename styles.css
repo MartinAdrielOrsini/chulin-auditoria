@@ -331,8 +331,11 @@ h4{
   border-color:var(--arcilla);box-shadow:0 14px 34px rgba(0,0,0,.5);
   transform-origin:top left;
 }
-body.arrastrando{cursor:grabbing}
+body.arrastrando{cursor:grabbing;user-select:none}
 body.arrastrando .tile{cursor:grabbing}
+/* El navegador quiere arrastrar la imagen del logo por su cuenta y eso
+   corta la secuencia de pointer events, que es lo que dejaba fantasmas. */
+.tile img,.tile .logo{-webkit-user-drag:none;user-drag:none}
 
 @media (max-width:860px){
   .tier{grid-template-columns:1fr}
