@@ -428,6 +428,45 @@ body.arrastrando .tile{cursor:grabbing}
   .tramo b{font-size:8px}
 }
 
+/* ============================================================
+   Referencias de estilo: tres casos, qué tomamos y qué no
+   ============================================================ */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,42px);margin-top:4px}
+.ref{border-top:2px solid var(--arcilla);padding-top:16px}
+/* .logo.mini define width y aspect-ratio y va después en la hoja:
+   hay que igualar su especificidad para que el panel mida parejo. */
+.ref .logo.mini,.ref-nombre{
+  width:100%;aspect-ratio:3.2/1;margin-bottom:11px;border-radius:6px;
+  background:var(--crema);padding:12px;
+}
+.ref-nombre{display:grid;place-items:center;align-content:center}
+.ref .logo.mini{display:block}
+.ref-nombre b{
+  display:block;font-family:var(--display);font-weight:400;
+  font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:-.015em;
+  color:var(--espresso);
+}
+.ref-nombre i{
+  display:block;font-style:normal;margin-top:6px;
+  font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  color:rgba(28,23,19,.38);
+}
+.ref h3{margin-bottom:2px}
+.ref .sub{font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+          color:var(--ink-faint);font-weight:600;margin-bottom:12px}
+.ref p em{
+  display:block;font-style:normal;font-size:8.5px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:700;margin-bottom:3px;
+}
+.ref-si,.ref-no{font-size:12px;line-height:1.48;color:var(--ink-dim);margin-bottom:9px}
+.ref-si em{color:var(--ok)}
+.ref-no em{color:var(--alert)}
+.ref-no{color:var(--ink-faint)}
+.estilo-abajo{margin-top:clamp(12px,1.5vw,20px)}
+.estilo-abajo .finding{margin-top:0;border-top-color:var(--rule)}
+.estilo-abajo .finding li{font-size:12.5px;margin-bottom:8px}
+@media (max-width:860px){ .refs{grid-template-columns:1fr} }
+
 /* ---------- Charts ---------- */
 .chart{border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,2vw,24px);background:var(--espresso-2)}
 .bars{display:flex;flex-direction:column;gap:11px;margin-top:4px}

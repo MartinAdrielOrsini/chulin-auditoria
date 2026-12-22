@@ -140,13 +140,22 @@ const TRAMOS = [
 
 
 
-const TIPO_MARCARIO = [
-  { k:"Logotipo tipográfico retocado", sub:"Singularidad con reproducibilidad total",
-    ej:["laduree","ottolenghi","tartine"], pick:true },
-  { k:"Monograma de reducción",        sub:"Resuelve el avatar y el sticker",
-    ej:["demente","levain","cedric-grolet"], pick:true },
-  { k:"Descriptor variable",           sub:"Separable, crece con el negocio",
-    ej:["chalu","atelier-fuerza","merienda"] }
+
+
+/* ---------- Referencias de estilo ----------
+   No son del rubro necesariamente: se eligen por registro, no por
+   categoría. `slug` usa el logotipo ya cargado; sin slug, se cita
+   la marca por su nombre, compuesto con la tipografía del deck.   */
+const REFERENCIAS = [
+  { n:"Aesop", o:"Cosmética · AU", slug:null,
+    si:"Neutros cálidos, serif retocada y una contención que nunca se lee pobre. Calidez por materia, no por dulzura.",
+    no:"La frialdad de farmacia: Chulín necesita que se pueda entrar sin sentirse evaluado." },
+  { n:"Le Labo", o:"Perfumería · US", slug:null,
+    si:"Tipográfico puro, una tinta, aire de etiqueta funcional. El oficio queda a la vista y no hace falta ilustrarlo.",
+    no:"El tono de laboratorio; acá el producto es dulce y el registro tiene que admitirlo." },
+  { n:"Betular Pâtisserie", o:"Pastelería · AR", slug:"betular",
+    si:"La prueba local: una pastelería argentina sobria, en negro, con monograma que resuelve el formato chico.",
+    no:"La distancia de boutique de autor. Chulín es de barrio y eso no se disimula." }
 ];
 
 /* ---------- Usos clave: fotos de implantación ----------
@@ -652,6 +661,21 @@ function pintarAbanico(){
   if(n) n.textContent = ACROMATICAS.length;
 }
 
+function pintarReferencias(){
+  const cont = document.getElementById("referencias");
+  if(!cont) return;
+  cont.innerHTML = REFERENCIAS.map((r,i) =>
+    '<article class="ref rv d'+(i+3)+'">' +
+      (r.slug
+        ? logoHTML(r.slug, "mini")
+        : '<span class="ref-nombre"><b>'+r.n+'</b><i>logotipo no incluido</i></span>') +
+      '<h3>'+r.n+'</h3>' +
+      '<p class="sub">'+r.o+'</p>' +
+      '<p class="ref-si"><em>Qué tomamos</em>'+r.si+'</p>' +
+      '<p class="ref-no"><em>Qué dejamos</em>'+r.no+'</p>' +
+    '</article>').join("");
+}
+
 function pintarUsos(){
   const cont = document.getElementById("usosGrid");
   if(!cont) return;
@@ -757,17 +781,7 @@ function init(){
      "Es la forma del sello y del escudo, el gesto que lee a franquicia."]
   ]);
   pintarAbanico();
-  pintarSeccion("tipomarcario", TIPO_MARCARIO, [
-    ["Familia existente de calidad con ajustes de espaciado, proporción y remates.",
-     "Decisión de autor sobre la tilde y el encuentro de la “Ch”.",
-     "Singularidad suficiente con costo compatible."],
-    ["El avatar circular y el sticker de cierre no admiten seis letras.",
-     "Camino principal: la “Ch”. Alternativo: la tilde como signo.",
-     "Descartados el ícono de torta y la mascota."],
-    ["Arranca como “Chulín · Pastelería”.",
-     "Separable y removible, no fundido al logotipo.",
-     "Incorpora “café” cuando abra el local."]
-  ]);
+  pintarReferencias();
   pintarUsos();
   pintarSoportes();
   pintarParams();
