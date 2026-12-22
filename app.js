@@ -87,7 +87,9 @@ const TIPOLOGIAS = [
 const ESPECTRO = [
   { s:"nucha",                 c:"#E21D1A", h:1,   sat:0.88 },
   { s:"medialunas-del-abuelo", c:"#703C31", h:10,  sat:0.56 },
-  { s:"ophelia-cakes",         c:"#F6CAC1", h:10,  sat:0.22 },
+  /* Medido da 10° (salmón), pero a esa saturación tan baja la marca lee
+     rosa, no naranja. Corregido a criterio; el hex sigue siendo el real. */
+  { s:"ophelia-cakes",         c:"#F6CAC1", h:335, sat:0.22 },
   { s:"despierta-carola",      c:"#A24D39", h:11,  sat:0.65 },
   { s:"arpegio",               c:"#462917", h:23,  sat:0.67 },
   { s:"merienda",              c:"#B3913D", h:43,  sat:0.66 },
@@ -114,17 +116,23 @@ const ESPECTRO = [
 const ACROMATICAS = ["betular","cedric-grolet","pierre-herme","lune","ninina",
                      "tartine","mada","atelier-fuerza","demente"];
 
-/* Tramos del espectro, para poder nombrar en palabras lo que el color
-   dice en imagen: nadie debería depender del matiz para leer la lámina. */
+/* El eje no arranca en rojo: se gira el origen a los 6° para que la
+   lámina abra en tierra y terracota y cierre con el amontonamiento
+   rojo, que es el remate del argumento.                            */
+const ORIGEN = 6;
+const giro = h => ((h - ORIGEN + 360) % 360);
+
+/* Tramos del espectro, en grados ya girados. Nombrarlos en palabras
+   evita que la lámina dependa del matiz para poder leerse.        */
 const TRAMOS = [
-  { d:[0,32],    n:"Rojo y tierra" },
-  { d:[32,62],   n:"Ámbar y dorado" },
-  { d:[62,150],  n:"Verde amarillo", vacio:true },
-  { d:[150,185], n:"Verde y jade" },
-  { d:[185,250], n:"Azul" },
-  { d:[250,285], n:"Violeta" },
-  { d:[285,335], n:"Magenta y rosa", vacio:true },
-  { d:[335,360], n:"Rojo y vino" }
+  { d:[0,26],    n:"Tierra y terracota" },
+  { d:[26,56],   n:"Ámbar y dorado" },
+  { d:[56,144],  n:"Verde amarillo" },
+  { d:[144,179], n:"Verde y jade" },
+  { d:[179,244], n:"Azul" },
+  { d:[244,279], n:"Violeta" },
+  { d:[279,324], n:"Magenta" },
+  { d:[324,360], n:"Rosa y rojo" }
 ];
 
 
@@ -581,36 +589,47 @@ function pintarAbanico(){
   const FILAS = 4;            // pila máxima antes de correr al costado
   const filas = new Array(FILAS).fill(-Infinity);
 
-  const fichas = ESPECTRO.map(m => {
-    let x = (m.h / 360) * 100;
-    let f = filas.findIndex(ult => x - ult >= PASO);
-    if(f === -1){
-      f = filas.indexOf(Math.min(...filas));
-      x = filas[f] + PASO;
-    }
-    filas[f] = x;
-    return { ...m, x, f };
-  });
+  const fichas = ESPECTRO.map(m => ({ ...m, r: giro(m.h) }))
+    .sort((a,b) => a.r - b.r)
+    .map(m => {
+      let x = (m.r / 360) * 100;
+      let f = filas.findIndex(ult => x - ult >= PASO);
+      if(f === -1){
+        f = filas.indexOf(Math.min(...filas));
+        x = filas[f] + PASO;
+      }
+      filas[f] = x;
+      return { ...m, x, f };
+    });
   const altura = Math.max(...fichas.map(f => f.f)) + 1;
 
   const tramos = TRAMOS.map(t => {
-    const n = ESPECTRO.filter(m => m.h >= t.d[0] && m.h < t.d[1]).length;
+    const n = fichas.filter(m => m.r >= t.d[0] && m.r < t.d[1]).length;
     const ini = (t.d[0]/360)*100, fin = (t.d[1]/360)*100;
     return '<div class="tramo'+(n ? "" : " vacio")+'" style="left:'+ini+'%;width:'+(fin-ini)+'%">' +
              '<b>'+t.n+'</b><i>'+(n ? n + (n===1?" marca":" marcas") : "sin ocupar")+'</i>' +
            '</div>';
   }).join("");
 
+  /* La barra del espectro se dibuja desde el mismo origen girado,
+     si no el color de fondo no coincidiría con la posición. */
+  const paradas = [];
+  for(let i = 0; i <= 24; i++){
+    paradas.push("hsl(" + ((ORIGEN + i*15) % 360) + " 85% 55%) " + (i/24*100).toFixed(2) + "%");
+  }
+
   cont.innerHTML =
     '<div class="aban-pista" style="--filas:'+altura+'">' +
-      fichas.map(m =>
-        '<div class="aban-ficha" style="left:'+m.x+'%;--fila:'+m.f+';--c:'+m.c+'" ' +
-             'title="'+(PORSLUG[m.s]?.n || m.s)+' · '+m.c+(m.multi?" · multicolor":"")+'">' +
-          '<span class="aban-logo">'+logoColorHTML(m.s)+'</span>' +
+      fichas.map(m => {
+        const org = m.x < 12 ? "left bottom" : m.x > 88 ? "right bottom" : "center bottom";
+        return '<div class="aban-ficha" style="left:'+m.x+'%;--fila:'+m.f+';--c:'+m.c+';--org:'+org+'">' +
+          logoColorHTML(m.s) +
+          '<span class="aban-nombre">'+(PORSLUG[m.s]?.n || m.s)+'</span>' +
           '<span class="aban-gota"></span>' +
-        '</div>').join("") +
+        '</div>';
+      }).join("") +
     '</div>' +
-    '<div class="aban-espectro" aria-hidden="true"></div>' +
+    '<div class="aban-espectro" aria-hidden="true" style="background:linear-gradient(to right,'+paradas.join(",")+')"></div>' +
     '<div class="aban-tramos">'+tramos+'</div>';
 
   const ac = document.getElementById("acromaticas");

@@ -362,19 +362,36 @@ body.arrastrando .tile{cursor:grabbing}
   width:46px;display:flex;flex-direction:column;align-items:center;gap:3px;
   animation:pop .35s var(--ease) both;
 }
-.aban-ficha .logo{width:46px;aspect-ratio:3/2;padding:4px;border-radius:4px;
-                  box-shadow:0 0 0 1.5px var(--c,transparent)}
+.aban-ficha .logo{
+  width:46px;aspect-ratio:3/2;padding:4px;border-radius:4px;
+  box-shadow:0 0 0 1.5px var(--c,transparent);
+  transform-origin:var(--org,center bottom);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+}
 .aban-gota{width:7px;height:7px;border-radius:50%;background:var(--c);
            box-shadow:0 0 0 1.5px var(--espresso)}
 
-/* La barra del espectro: el eje mismo, dibujado con su propio dato. */
-.aban-espectro{
-  height:9px;border-radius:5px;
-  background:linear-gradient(to right,
-    hsl(0 85% 55%),hsl(30 85% 55%),hsl(60 85% 55%),hsl(90 85% 55%),
-    hsl(120 85% 55%),hsl(150 85% 55%),hsl(180 85% 55%),hsl(210 85% 55%),
-    hsl(240 85% 55%),hsl(270 85% 55%),hsl(300 85% 55%),hsl(330 85% 55%),hsl(360 85% 55%));
+/* Lupa: el logo crece sobre el resto para poder mirarlo de verdad. */
+.aban-ficha:hover{z-index:30}
+.aban-ficha:hover .logo{
+  transform:scale(3.8);
+  box-shadow:0 0 0 1.5px var(--c),0 14px 38px rgba(0,0,0,.6);
 }
+.aban-nombre{
+  position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);
+  font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--crema);
+  background:var(--espresso-3);border:1px solid var(--rule);
+  padding:3px 8px;border-radius:999px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s var(--ease);
+}
+.aban-ficha:hover .aban-nombre{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .aban-ficha .logo{transition:none}
+  .aban-ficha:hover .logo{transform:scale(2.4)}
+}
+
+/* La barra del espectro: el eje mismo, dibujado con su propio dato. */
+.aban-espectro{height:9px;border-radius:5px}
 .aban-tramos{position:relative;height:34px;margin-top:7px}
 .tramo{
   position:absolute;top:0;padding-left:7px;border-left:1px solid var(--rule);
