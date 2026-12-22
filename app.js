@@ -257,11 +257,36 @@ const NIVELES = [
   ["baja",     "Baja"],
   ["muy-baja", "Muy baja"]
 ];
+/* Clasificación del estudio: es el estado con el que abre la lámina.
+   Se puede seguir moviendo todo; lo que mueva cada uno queda guardado
+   en su navegador, y "Volver al orden del estudio" regresa acá.      */
+const PREASIGNADO = {
+  "betular":"muy-alta", "mamuschka":"muy-alta", "cedric-grolet":"muy-alta",
+  "magnolia":"muy-alta", "costumbres-argentinas":"muy-alta",
+
+  "ophelia-cakes":"alta", "atelier-fuerza":"alta", "nucha":"alta",
+  "ninina":"alta", "laduree":"alta", "pierre-herme":"alta",
+
+  "chalu":"media", "arpegio":"media", "mada":"media", "andys-bakeshop":"media",
+  "merienda":"media", "mutzi":"media", "brooklyn-bakery":"media",
+  "rapa-nui":"media", "tartine":"media", "levain":"media", "lune":"media",
+  "bonafide":"media",
+
+  "demente":"baja", "nemoral":"baja", "maru-botana":"baja",
+  "havanna":"baja", "ottolenghi":"baja",
+
+  "despierta-carola":"muy-baja", "tallarica":"muy-baja", "angelina":"muy-baja",
+  "medialunas-del-abuelo":"muy-baja", "dulce-hora":"muy-baja"
+};
+
 let estado = {};
 let primeraPintada = true;
 
 function cargar(){
-  try{ estado = JSON.parse(localStorage.getItem(LS_KEY)) || {}; }catch(e){ estado = {}; }
+  try{
+    const guardado = localStorage.getItem(LS_KEY);
+    estado = guardado ? (JSON.parse(guardado) || {}) : Object.assign({}, PREASIGNADO);
+  }catch(e){ estado = Object.assign({}, PREASIGNADO); }
 }
 function guardar(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(estado)); }catch(e){}
@@ -660,7 +685,7 @@ function init(){
   });
 
   document.getElementById("resetBtn")?.addEventListener("click", () => {
-    estado = {}; guardar(); pintarMarcas(); pintarGrafico();
+    estado = Object.assign({}, PREASIGNADO); guardar(); pintarMarcas(); pintarGrafico();
   });
 
   document.getElementById("exportBtn")?.addEventListener("click", () => {

@@ -234,7 +234,7 @@ h4{
 .tierslide .src{margin-top:12px;max-width:none}
 
 .tier{
-  display:grid;grid-template-columns:clamp(96px,10vw,142px) minmax(0,1fr);
+  display:grid;grid-template-columns:clamp(92px,9.2vw,130px) minmax(0,1fr);
   border:1px solid var(--rule);border-radius:12px;overflow:hidden;
   background:var(--espresso-2);transition:.18s var(--ease);
 }
@@ -295,7 +295,7 @@ h4{
 
 /* ---------- Ficha arrastrable ---------- */
 .tile{
-  position:relative;flex:none;width:clamp(78px,6.6vw,96px);
+  position:relative;flex:none;width:clamp(76px,6.1vw,90px);
   display:flex;flex-direction:column;gap:3px;
   padding:5px 4px;border-radius:8px;
   background:var(--espresso-3);border:1px solid transparent;
@@ -378,6 +378,22 @@ body.arrastrando .tile{cursor:grabbing}
 .finding li{font-size:13px;color:var(--ink-dim);line-height:1.5;margin-bottom:9px;padding-left:14px;position:relative}
 .finding li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:1px;background:var(--arcilla)}
 .finding li b{color:var(--crema)}
+/* Aclaración de alcance: qué parámetro se está midiendo y cuál no. */
+.finding .fnote{
+  font-size:12px;line-height:1.5;color:var(--ink-faint);
+  border-left:2px solid var(--rule);padding-left:11px;margin-bottom:13px;
+}
+.finding .fnote b{color:var(--ink-dim);font-weight:600}
+
+/* Bloque de objetivo: lo único que no se negocia en este parámetro. */
+.objetivo{
+  margin-top:16px;padding:15px 17px;border-radius:10px;
+  background:rgba(242,205,178,.07);border:1px solid rgba(242,205,178,.3);
+}
+.objetivo h4{color:var(--arcilla-hi);margin-bottom:9px}
+.objetivo p{font-size:12.5px;line-height:1.55;color:var(--ink-dim);margin-bottom:8px}
+.objetivo p:last-child{margin-bottom:0}
+.objetivo p b{color:var(--crema);font-weight:600}
 
 /* ---------- Usos ---------- */
 .uses{list-style:none}
