@@ -278,7 +278,7 @@ h4{
 
 .tier-drop{
   display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px;
-  padding:9px clamp(10px,1.1vw,14px);
+  padding:7px clamp(10px,1.1vw,14px);
   min-height:clamp(66px,7.6vh,82px);
 }
 /* Los cinco escalones no crecen: si una fila junta muchas marcas
@@ -286,7 +286,7 @@ h4{
 .tier[data-level]:not(.pool) .tier-drop{max-height:clamp(82px,10vh,104px);overflow-y:auto}
 .tier.pool .tier-drop{
   min-height:clamp(80px,9vh,100px);
-  max-height:clamp(118px,17.5vh,196px);overflow-y:auto;
+  max-height:clamp(104px,15.5vh,176px);overflow-y:auto;
 }
 .tier-drop::-webkit-scrollbar{width:5px}
 .tier-drop::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}

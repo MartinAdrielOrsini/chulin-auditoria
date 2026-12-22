@@ -226,9 +226,9 @@ const PARAMS = [
     q:"La capacidad del signo para atraer la mirada. No confundir con pregnancia: un signo puede ser muy recordable y nada llamativo.",
     p:"No hay góndola ni vía pública, y la identidad pide voz baja. Donde sí debe hacerse ver —la mesa dulce— se resuelve por tamaño y repetición en el soporte, no por estridencia." },
 
-  { n:"Singularidad", v:5,
+  { n:"Singularidad", v:4,
     q:"El grado en que el signo distingue a su dueño de los demás. Tiene límite inferior y también superior: singularizar de más desidentifica.",
-    p:"Sector saturado y en tendencia, con homólogas directas identificadas. Matiz: el nombre ya aporta singularidad denominativa, así que el signo no necesita gritar para ser distinto." },
+    p:"Media alta, no máxima: la singularidad ya la aporta el nombre. “Chulín” es una palabra infrecuente y no se confunde con ninguna del rubro, así que el signo no tiene que buscar distinción por su cuenta. Le alcanza con no parecerse a las pastelerías de barrio que comparten su mismo código, y eso se resuelve con sobriedad, no con un gesto raro." },
 
   { n:"Declinabilidad", v:5,
     q:"Que el signo aporte elementos para codificar otros mensajes y crear sistema. Carece de límite superior.",
