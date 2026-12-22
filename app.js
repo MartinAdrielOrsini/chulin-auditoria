@@ -147,12 +147,12 @@ const TRAMOS = [
    categoría. `slug` usa el logotipo ya cargado; sin slug, se cita
    la marca por su nombre, compuesto con la tipografía del deck.   */
 const REFERENCIAS = [
-  { n:"Aesop", o:"Cosmética · AU", slug:null,
+  { n:"Aesop", o:"Cosmética · AU", slug:null, voz:"serif",
     si:"Neutros cálidos, serif retocada y una contención que nunca se lee pobre. Calidez por materia, no por dulzura.",
     no:"La frialdad de farmacia: Chulín necesita que se pueda entrar sin sentirse evaluado." },
-  { n:"Le Labo", o:"Perfumería · US", slug:null,
-    si:"Tipográfico puro, una tinta, aire de etiqueta funcional. El oficio queda a la vista y no hace falta ilustrarlo.",
-    no:"El tono de laboratorio; acá el producto es dulce y el registro tiene que admitirlo." },
+  { n:"A.P.C.", o:"Indumentaria · FR", slug:null, voz:"grotesca",
+    si:"Una grotesca bien dibujada y nada más: sin símbolo, sin color, sin ornamento. Raíz de atelier, no de boutique.",
+    no:"El ascetismo de moda. Chulín vende algo que se come y el registro tiene que dar ganas." },
   { n:"Betular Pâtisserie", o:"Pastelería · AR", slug:"betular",
     si:"La prueba local: una pastelería argentina sobria, en negro, con monograma que resuelve el formato chico.",
     no:"La distancia de boutique de autor. Chulín es de barrio y eso no se disimula." }
@@ -644,18 +644,19 @@ function pintarAbanico(){
     '<div class="aban-espectro" aria-hidden="true" style="background:linear-gradient(to right,'+paradas.join(",")+')"></div>' +
     '<div class="aban-tramos">'+tramos+'</div>';
 
-  const chip = (s, i, total) =>
+  const chip = (s, i, total, color) =>
     '<span class="acrom-chip zoomable" style="--org:' +
       (i < 2 ? "left bottom" : i > total - 3 ? "right bottom" : "center bottom") + '">' +
-      logoHTML(s, "mini") +
+      (color ? logoColorHTML(s) : logoHTML(s, "mini")) +
       '<span class="aban-nombre">'+(PORSLUG[s]?.n || s)+'</span>' +
     '</span>';
 
   const ac = document.getElementById("acromaticas");
   if(ac) ac.innerHTML = ACROMATICAS.map((s,i) => chip(s, i, ACROMATICAS.length)).join("");
 
+  /* Acá sí va la versión a color: el dato es justamente que tiene muchos. */
   const mc = document.getElementById("multicolor");
-  if(mc) mc.innerHTML = MULTICOLOR.map((s,i) => chip(s, 0, 1)).join("");
+  if(mc) mc.innerHTML = MULTICOLOR.map(s => chip(s, 0, 1, true)).join("");
 
   const n = document.getElementById("acromCount");
   if(n) n.textContent = ACROMATICAS.length;
@@ -668,7 +669,10 @@ function pintarReferencias(){
     '<article class="ref rv d'+(i+3)+'">' +
       (r.slug
         ? logoHTML(r.slug, "mini")
-        : '<span class="ref-nombre"><b>'+r.n+'</b><i>logotipo no incluido</i></span>') +
+        /* La cita se compone en el registro de la referencia: serif o
+           grotesca. Si no, la plaquita contradice lo que dice el texto. */
+        : '<span class="ref-nombre '+(r.voz||"serif")+'"><b>'+r.n+'</b>' +
+          '<i>logotipo no incluido</i></span>') +
       '<h3>'+r.n+'</h3>' +
       '<p class="sub">'+r.o+'</p>' +
       '<p class="ref-si"><em>Qué tomamos</em>'+r.si+'</p>' +

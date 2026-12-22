@@ -446,6 +446,10 @@ body.arrastrando .tile{cursor:grabbing}
   font-size:clamp(20px,2.2vw,30px);line-height:1;letter-spacing:-.015em;
   color:var(--espresso);
 }
+.ref-nombre.grotesca b{
+  font-family:var(--ui);font-weight:600;letter-spacing:.01em;
+  font-size:clamp(19px,2vw,27px);
+}
 .ref-nombre i{
   display:block;font-style:normal;margin-top:6px;
   font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
