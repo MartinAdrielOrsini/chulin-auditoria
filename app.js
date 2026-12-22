@@ -389,6 +389,9 @@ function pintarMarcas(){
     el.dataset.slug = m.s;
     if(m.flag) el.dataset.flag = m.flag;
     if(m.g) el.dataset.grupo = m.g;
+    /* Las homólogas se marcan aparte: son contra quiénes se mide de
+       verdad la singularidad, y conviene verlas de un golpe. */
+    if(m.nota === "homóloga") el.dataset.homologa = "1";
     if(primeraPintada) el.style.animationDelay = Math.min(i*14, 360) + "ms";
     else el.style.animation = "none";
     el.title = m.n + " · " + m.o + (m.nota ? " · " + m.nota : "") +

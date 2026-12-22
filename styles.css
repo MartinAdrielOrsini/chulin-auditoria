@@ -322,6 +322,17 @@ h4{
 .tile[data-grupo="internacional"] .tg{background:var(--arcilla-lo)}
 .tile[data-grupo="contra"] .tg{background:var(--alert)}
 .tile[data-grupo="contra"]{background:rgba(201,106,90,.1)}
+/* Homólogas: filete verde, el mismo que la página ya usa para marcar
+   lo que va en la dirección propuesta. Pisa al color de grupo porque
+   todas son de barrio y acá importa más con quién compite. */
+.tile[data-homologa] .tg{background:var(--ok)}
+
+/* Leyenda del filete: el color no puede ser el único portador del dato. */
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:7px}
+.leyenda span{display:inline-flex;align-items:center;gap:6px;
+              font-size:10px;letter-spacing:.07em;text-transform:uppercase;
+              font-weight:600;color:var(--ink-dim)}
+.leyenda i{width:16px;height:3px;border-radius:2px;background:var(--lc)}
 
 /* Mientras se arrastra */
 .tile.origen{opacity:.2}
