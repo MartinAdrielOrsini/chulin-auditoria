@@ -225,7 +225,7 @@ h4{
 .btn:hover{color:var(--espresso);background:var(--crema);border-color:var(--crema)}
 
 /* ---------- Tier list de calidad gráfica ---------- */
-.tiers{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.tiers{display:flex;flex-direction:column;gap:7px;margin-top:2px}
 /* La lámina de clasificación pide más superficie que las demás:
    titular más chico, menos aire arriba, el pool con scroll propio. */
 .tierslide{padding-top:clamp(44px,6vh,74px);padding-bottom:clamp(28px,4vh,48px)}
@@ -238,9 +238,16 @@ h4{
   border:1px solid var(--rule);border-radius:12px;overflow:hidden;
   background:var(--espresso-2);transition:.18s var(--ease);
 }
-.tier[data-level="alta"]{border-color:rgba(242,205,178,.42)}
-.tier[data-level="media"]{border-color:rgba(206,144,104,.38)}
-.tier[data-level="baja"]{border-color:rgba(146,96,63,.42)}
+/* Rampa secuencial de un solo tono: la claridad codifica el nivel,
+   así los cinco escalones se leen en orden sin depender del color. */
+/* --n pinta rellenos y bordes; --nt es el rótulo, levantado en los
+   escalones oscuros para que siga legible sobre el fondo espresso. */
+.tier[data-level="muy-alta"]{--n:#F2CDB2;--nt:#F2CDB2}
+.tier[data-level="alta"]    {--n:#DFAA86;--nt:#E3B393}
+.tier[data-level="media"]   {--n:#CE9068;--nt:#D69C78}
+.tier[data-level="baja"]    {--n:#A97048;--nt:#C68B63}
+.tier[data-level="muy-baja"]{--n:#7A4E33;--nt:#B57B54}
+.tier[data-level]:not(.pool){border-color:color-mix(in srgb,var(--n) 42%,transparent)}
 .tier.pool{border-style:dashed;background:transparent}
 
 .tier-lab{
@@ -256,23 +263,30 @@ h4{
   font-family:var(--display);font-style:normal;font-size:clamp(20px,2.1vw,30px);
   line-height:1;color:var(--ink-faint);font-variant-numeric:tabular-nums;
 }
-.tier[data-level="alta"] .tier-lab{background:rgba(242,205,178,.1)}
-.tier[data-level="alta"] .tier-lab b{color:var(--arcilla-hi)}
-.tier[data-level="media"] .tier-lab{background:rgba(206,144,104,.09)}
-.tier[data-level="media"] .tier-lab b{color:var(--arcilla-mid)}
-.tier[data-level="baja"] .tier-lab{background:rgba(146,96,63,.12)}
-.tier[data-level="baja"] .tier-lab b{color:#C08A68}
+.tier[data-level]:not(.pool) .tier-lab{background:color-mix(in srgb,var(--n) 11%,transparent)}
+.tier[data-level]:not(.pool) .tier-lab b{color:var(--nt)}
+/* Barrita de escalón: cinco tramos, uno encendido por fila. */
+.tier-lab s{display:flex;gap:2px;text-decoration:none;margin-top:1px}
+.tier-lab s u{display:block;width:7px;height:3px;border-radius:2px;background:var(--rule)}
+.tier[data-level="muy-alta"] .tier-lab s u:nth-child(-n+5),
+.tier[data-level="alta"]     .tier-lab s u:nth-child(-n+4),
+.tier[data-level="media"]    .tier-lab s u:nth-child(-n+3),
+.tier[data-level="baja"]     .tier-lab s u:nth-child(-n+2),
+.tier[data-level="muy-baja"] .tier-lab s u:nth-child(-n+1){background:var(--n)}
 .tier.pool .tier-lab{background:transparent;border-right-style:dashed}
 .tier.pool .tier-lab b{color:var(--ink-faint)}
 
 .tier-drop{
   display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px;
   padding:9px clamp(10px,1.1vw,14px);
-  min-height:clamp(70px,8.4vh,88px);
+  min-height:clamp(66px,7.6vh,82px);
 }
+/* Los cinco escalones no crecen: si una fila junta muchas marcas
+   scrollea adentro, así la lámina entra siempre en pantalla. */
+.tier[data-level]:not(.pool) .tier-drop{max-height:clamp(82px,10vh,104px);overflow-y:auto}
 .tier.pool .tier-drop{
-  min-height:clamp(88px,10vh,110px);
-  max-height:clamp(152px,24vh,268px);overflow-y:auto;
+  min-height:clamp(80px,9vh,100px);
+  max-height:clamp(118px,17.5vh,196px);overflow-y:auto;
 }
 .tier-drop::-webkit-scrollbar{width:5px}
 .tier-drop::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
@@ -281,9 +295,9 @@ h4{
 
 /* ---------- Ficha arrastrable ---------- */
 .tile{
-  position:relative;flex:none;width:clamp(84px,7.4vw,106px);
-  display:flex;flex-direction:column;gap:4px;
-  padding:6px 5px;border-radius:9px;
+  position:relative;flex:none;width:clamp(78px,6.6vw,96px);
+  display:flex;flex-direction:column;gap:3px;
+  padding:5px 4px;border-radius:8px;
   background:var(--espresso-3);border:1px solid transparent;
   cursor:grab;touch-action:none;user-select:none;
   transition:border-color .16s var(--ease),transform .16s var(--ease);
@@ -295,10 +309,9 @@ h4{
 
 .tile .logo{width:100%;aspect-ratio:3/2;border-radius:5px}
 .tile .tn{
-  font-size:9px;line-height:1.2;font-weight:600;color:var(--ink-dim);
+  font-size:8.5px;line-height:1.25;font-weight:600;color:var(--ink-dim);
   text-align:center;letter-spacing:.01em;
-  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
-  min-height:2.4em;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
 }
 .tile:hover .tn{color:var(--crema)}
 
@@ -343,9 +356,12 @@ body.arrastrando .tile{cursor:grabbing}
   transition:width 1.05s var(--ease);background:var(--arcilla-mid);
 }
 .slide.in .bar-fill[style*="--w"]{width:var(--w)}
-.bar-row[data-k="alta"] .bar-fill{background:var(--arcilla-hi)}
-.bar-row[data-k="media"] .bar-fill{background:var(--arcilla-mid)}
-.bar-row[data-k="baja"] .bar-fill{background:var(--arcilla-lo)}
+/* Misma rampa que la tier list, para que las dos láminas se lean juntas */
+.bar-row[data-k="muy-alta"] .bar-fill{background:#F2CDB2}
+.bar-row[data-k="alta"] .bar-fill{background:#DFAA86}
+.bar-row[data-k="media"] .bar-fill{background:#CE9068}
+.bar-row[data-k="baja"] .bar-fill{background:#A97048}
+.bar-row[data-k="muy-baja"] .bar-fill{background:#7A4E33}
 .bar-row .val{
   font-family:var(--display);font-size:15px;color:var(--crema);
   font-variant-numeric:tabular-nums;min-width:26px;text-align:right;

@@ -23,7 +23,9 @@
 <div class="help" id="help" hidden>
   <p><b>↓ ↑ / Espacio</b> &nbsp;navegar</p>
   <p><b>Inicio / Fin</b> &nbsp;primera y última</p>
-  <p><b>Clic en una marca</b> &nbsp;cambia su nivel de calidad</p>
+  <p><b>Arrastrar una marca</b> &nbsp;la lleva a ese escalón</p>
+  <p><b>Clic en una marca</b> &nbsp;la baja un escalón</p>
+  <p><b>1 … 5 / 0</b> &nbsp;escalón directo, de muy alta a muy baja</p>
 </div>
 
 <main id="deck">
@@ -178,17 +180,25 @@
     <p class="lede rv d2"><b>Arrastrá cada marca</b> a su nivel de calidad gráfica, o hacele clic para bajarla un escalón. El gráfico se recalcula solo y queda guardado en este navegador.</p>
 
     <div class="tiers rv d2" id="tiers">
+      <div class="tier" data-level="muy-alta">
+        <div class="tier-lab"><b>Muy alta</b><i class="cnt">0</i><s><u></u><u></u><u></u><u></u><u></u></s></div>
+        <div class="tier-drop" id="b-muy-alta"></div>
+      </div>
       <div class="tier" data-level="alta">
-        <div class="tier-lab"><b>Alta</b><i class="cnt">0</i></div>
+        <div class="tier-lab"><b>Alta</b><i class="cnt">0</i><s><u></u><u></u><u></u><u></u><u></u></s></div>
         <div class="tier-drop" id="b-alta"></div>
       </div>
       <div class="tier" data-level="media">
-        <div class="tier-lab"><b>Media</b><i class="cnt">0</i></div>
+        <div class="tier-lab"><b>Media</b><i class="cnt">0</i><s><u></u><u></u><u></u><u></u><u></u></s></div>
         <div class="tier-drop" id="b-media"></div>
       </div>
       <div class="tier" data-level="baja">
-        <div class="tier-lab"><b>Baja</b><i class="cnt">0</i></div>
+        <div class="tier-lab"><b>Baja</b><i class="cnt">0</i><s><u></u><u></u><u></u><u></u><u></u></s></div>
         <div class="tier-drop" id="b-baja"></div>
+      </div>
+      <div class="tier" data-level="muy-baja">
+        <div class="tier-lab"><b>Muy baja</b><i class="cnt">0</i><s><u></u><u></u><u></u><u></u><u></u></s></div>
+        <div class="tier-drop" id="b-muy-baja"></div>
       </div>
       <div class="tier pool" data-level="sin">
         <div class="tier-lab"><b>Sin clasificar</b><i class="cnt">0</i></div>
@@ -217,9 +227,11 @@
         <div class="finding rv d3">
           <h4>Qué buscar al clasificar</h4>
           <ul>
+            <li><b>Muy alta.</b> Además de todo lo anterior, es memorable: se reconoce sin leerla y aguanta el paso del tiempo.</li>
             <li><b>Alta.</b> Unidad estilística, buena tipografía, rinde en reducción y a una tinta, se inscribe sin ambigüedad en un paradigma reconocible.</li>
             <li><b>Media.</b> Correcta pero genérica: resuelta dentro del código dominante, sin diferenciación propia.</li>
             <li><b>Baja.</b> Sobrecarga, mala legibilidad, mezcla de lenguajes, dependencia del color o del detalle fino.</li>
+            <li><b>Muy baja.</b> No es diseño: tipografía de archivo, imagen pegada, cero control del conjunto.</li>
           </ul>
         </div>
         <div class="finding rv d4">

@@ -247,7 +247,16 @@ document.addEventListener("load", ev => {
 /* =========================================================
    Clasificación de marcas
    ========================================================= */
-const CICLO = ["sin","alta","media","baja"];
+/* Cinco escalones más el pool. El orden es también el del clic:
+   sin → muy alta → alta → media → baja → muy baja → sin. */
+const CICLO = ["sin","muy-alta","alta","media","baja","muy-baja"];
+const NIVELES = [
+  ["muy-alta", "Muy alta"],
+  ["alta",     "Alta"],
+  ["media",    "Media"],
+  ["baja",     "Baja"],
+  ["muy-baja", "Muy baja"]
+];
 let estado = {};
 let primeraPintada = true;
 
@@ -385,7 +394,7 @@ function iniciarArrastre(){
   tiers.addEventListener("keydown", ev => {
     const tile = ev.target.closest(".tile");
     if(!tile) return;
-    const mapa = { "1":"alta", "2":"media", "3":"baja", "0":"sin" };
+    const mapa = { "1":"muy-alta", "2":"alta", "3":"media", "4":"baja", "5":"muy-baja", "0":"sin" };
     if(mapa[ev.key]){ ev.preventDefault(); moverA(tile.dataset.slug, mapa[ev.key]); }
     else if(ev.key === "Enter" || ev.key === " "){
       ev.preventDefault();
@@ -396,7 +405,8 @@ function iniciarArrastre(){
 }
 
 function conteos(){
-  const c = { alta:0, media:0, baja:0 };
+  const c = {};
+  NIVELES.forEach(([k]) => c[k] = 0);
   MARCAS.forEach(m => { const n = estado[m.s]; if(c[n] !== undefined) c[n]++; });
   return c;
 }
@@ -405,9 +415,10 @@ function pintarGrafico(){
   const cont = document.getElementById("barsQ");
   if(!cont) return;
   const c = conteos();
-  const total = c.alta + c.media + c.baja;
-  const max = Math.max(1, c.alta, c.media, c.baja);
-  const filas = [["alta","Calidad alta"],["media","Calidad media"],["baja","Calidad baja"]];
+  const vals = NIVELES.map(([k]) => c[k]);
+  const total = vals.reduce((a,b) => a+b, 0);
+  const max = Math.max(1, ...vals);
+  const filas = NIVELES.map(([k,label]) => [k, "Calidad " + label.toLowerCase()]);
 
   cont.innerHTML = filas.map(([k,label]) => {
     const w = (c[k]/max)*100;
