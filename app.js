@@ -170,7 +170,7 @@ const USOS = [
   { f:"05", t:"Box de productos",        d:"Interior, tarjeta y disposición" },
   { f:"06", t:"Bandeja de mesa dulce",   d:"Marca vista en un evento real" },
   { f:"07", t:"Tarjeta y papelería",     d:"Una tinta, tirada corta" },
-  { f:"08", t:"Etiqueta obligatoria",    d:"Datos legales conviviendo con la marca" },
+  { f:"08", t:"Etiqueta obligatoria",    d:"Rótulo legal y octógonos negros sobre el dorso" },
   { f:"09", t:"Marquesina y vidriera",   d:"Frente de local de una pastelería" }
 ];
 

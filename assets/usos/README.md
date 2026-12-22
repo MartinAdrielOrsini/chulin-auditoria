@@ -15,7 +15,7 @@ Nombres fijos, `.jpg`:
 | `05.jpg` | Box de productos abierto, con tarjeta adentro |
 | `06.jpg` | Bandeja de mesa dulce de alguna pastelería, en un evento |
 | `07.jpg` | Tarjeta y papelería a una tinta |
-| `08.jpg` | Etiqueta obligatoria conviviendo con la marca |
+| `08.jpg` | Dorso de un producto envasado del rubro: rótulo legal completo (denominación, ingredientes, peso neto, RNPA/RNE, lote, vencimiento, tabla nutricional) y, si el producto excede los límites, los octógonos negros de advertencia. Sirve cualquier alfajor, budín o caja de un kiosco; también el dorso de un producto de Havanna, Mamuschka, Rapa Nui o Nucha |
 | `09.jpg` | Marquesina o vidriera de un local del rubro |
 
 Formato sugerido: 4:3, 1200 px de ancho, JPG de calidad media. Se recortan con `object-fit: cover`, así que no importa si no son exactas.
