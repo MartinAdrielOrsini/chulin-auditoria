@@ -225,7 +225,7 @@ h4{
 .btn:hover{color:var(--espresso);background:var(--crema);border-color:var(--crema)}
 
 /* ---------- Tier list de calidad gráfica ---------- */
-.tiers{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.tiers{display:flex;flex-direction:column;gap:6px;margin-top:2px}
 /* La lámina de clasificación pide más superficie que las demás:
    titular más chico, menos aire arriba, el pool con scroll propio. */
 .tierslide{padding-top:clamp(44px,6vh,74px);padding-bottom:clamp(28px,4vh,48px)}

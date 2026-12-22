@@ -29,6 +29,7 @@ const MARCAS = [
   { s:"andys-bakeshop",   n:"Andy's Bake Shop",      o:"AR", g:"barrio", nota:"homóloga" },
   { s:"ophelia-cakes",    n:"Ophelia Cakes",         o:"AR", g:"barrio", nota:"homóloga" },
   { s:"merienda",         n:"Merienda",              o:"AR", g:"barrio" },
+  { s:"felufa",           n:"Felufa",                o:"AR", g:"barrio", nota:"café de especialidad" },
   { s:"nemoral",          n:"Nemoral",               o:"AR", g:"barrio" },
   { s:"mutzi",            n:"Mutzi",                 o:"AR", g:"barrio", nota:"homóloga" },
   { s:"brooklyn-bakery",  n:"Brooklyn Bakery",       o:"AR", g:"barrio" },
@@ -92,6 +93,7 @@ const ESPECTRO = [
   { s:"ophelia-cakes",         c:"#F6CAC1", h:335, sat:0.22 },
   { s:"despierta-carola",      c:"#A24D39", h:11,  sat:0.65 },
   { s:"arpegio",               c:"#462917", h:23,  sat:0.67 },
+  { s:"felufa",                c:"#F77A26", h:24,  sat:0.85 },
   { s:"merienda",              c:"#B3913D", h:43,  sat:0.66 },
   { s:"laduree",               c:"#A59362", h:44,  sat:0.41 },
   { s:"tallarica",             c:"#EFD485", h:45,  sat:0.44 },
@@ -147,15 +149,15 @@ const TRAMOS = [
    categoría. `slug` usa el logotipo ya cargado; sin slug, se cita
    la marca por su nombre, compuesto con la tipografía del deck.   */
 const REFERENCIAS = [
-  { n:"Aesop", o:"Cosmética · AU", slug:null, voz:"serif",
-    si:"Neutros cálidos, serif retocada y una contención que nunca se lee pobre. Calidez por materia, no por dulzura.",
-    no:"La frialdad de farmacia: Chulín necesita que se pueda entrar sin sentirse evaluado." },
-  { n:"A.P.C.", o:"Indumentaria · FR", slug:null, voz:"grotesca",
-    si:"Una grotesca bien dibujada y nada más: sin símbolo, sin color, sin ornamento. Raíz de atelier, no de boutique.",
-    no:"El ascetismo de moda. Chulín vende algo que se come y el registro tiene que dar ganas." },
   { n:"Betular Pâtisserie", o:"Pastelería · AR", slug:"betular",
-    si:"La prueba local: una pastelería argentina sobria, en negro, con monograma que resuelve el formato chico.",
-    no:"La distancia de boutique de autor. Chulín es de barrio y eso no se disimula." }
+    si:"Una pastelería argentina sobria, en negro, con monograma que resuelve el formato chico. El registro adulto funciona en el rubro.",
+    no:"La distancia de boutique de autor. Chulín es de barrio y eso no se disimula." },
+  { n:"Felufa", o:"Café de especialidad · AR", slug:"felufa",
+    si:"Una grotesca con oficio y nada más: sin símbolo, un color plano y el descriptor separado abajo. La estructura que necesita Chulín.",
+    no:"El naranja saturado, que es el código del café de especialidad y no el del producto fino." },
+  { n:"Magnolia Bakery", o:"Pastelería · US", slug:"magnolia",
+    si:"Paleta pálida y apagada en un rubro que satura, y un monograma que funciona solo. Dulce sin ser infantil.",
+    no:"El rulo vintage del monograma: ornamento que envejece con la moda que lo trajo." }
 ];
 
 /* ---------- Usos clave: fotos de implantación ----------

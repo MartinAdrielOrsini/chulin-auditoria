@@ -22,7 +22,7 @@ Mientras falte un archivo, la tarjeta muestra el monograma de iniciales y el con
 - Los logos se muestran sobre panel crema, no sobre el fondo oscuro: si tenés la versión positiva, usá esa.
 - El avatar de Instagram sirve para identificar la cuenta, no para bajar el archivo: va recortado en círculo y comprimido. Buscá el SVG en el sitio de la marca.
 
-## Grupo 1 · Pastelerías de barrio (15)
+## Grupo 1 · Pastelerías de barrio (16)
 
 Uno o dos locales. Es la competencia real de Chulín.
 
@@ -38,6 +38,7 @@ Uno o dos locales. Es la competencia real de Chulín.
 | `andys-bakeshop.svg` | Andy's Bake Shop | @andysbakeshop |
 | `ophelia-cakes.svg` | Ophelia Cakes | @ophelia.cakes |
 | `merienda.svg` | Merienda | @merienda.ar |
+| `felufa.svg` | Felufa | a confirmar |
 | `nemoral.svg` | Nemoral | @nemoral_cafe |
 | `mutzi.svg` | Mutzi | @mutzi.pasteleria |
 | `brooklyn-bakery.svg` | Brooklyn Bakery | @brooklynbakery011 |
@@ -84,3 +85,6 @@ Las cadenas que la clienta nombró como lo que no quiere ser. Se clasifican por 
 | `bonafide.svg` | Bonafide | @bonafidearg |
 
 Total: 34 marcas.
+
+Felufa entró después del primer relevamiento y quedó **sin clasificar** en la
+tier list, a la espera de criterio.
